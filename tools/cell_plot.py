@@ -9,7 +9,7 @@ import numpy as np
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 
-ink,green,orange,slate,gray='#183447','#18785E','#BA5321','#627887','#CCD7DA'
+ink,green,orange,slate,gray='#000000','#376541','#A65323','#666666','#D4D4D4'
 plan_dir = Path(sys.argv[1])
 pdfpath = Path(sys.argv[2])
 meta=json.loads((plan_dir/'plan.json').read_text())
@@ -99,7 +99,7 @@ def rect(l,b,r,t,fill,stroke):
 
 def view(axes,proj):
     edge=hull(boxes[:,axes])
-    line([proj(*p) for p in edge], '#94AAB7',.6,'#DAE5E9')
+    line([proj(*p) for p in edge], '#AAAAAA',.6,'#E5E5E5')
     points=[proj(*p[axes]) for p in poslist]
     path=[points[0]]
     previous=colors[0]
@@ -117,7 +117,7 @@ def view(axes,proj):
 
 def top(x,y):return 42+(x-160)*.265,43+(y+760)*.265
 label(42,223,'Plan view',11,bold=True)
-rect(*top(160,-760),*top(830,-120),'#FAFBFB',slate)
+rect(*top(160,-760),*top(830,-120),'#FAFAFA',slate)
 for x in [160,400,600,830]:
     tx,ty=top(x,-760)
     label(tx,ty-12,str(x),8,'c',slate)
@@ -146,7 +146,7 @@ view([1,2],side)
 line([(340,73),(340,111)],slate)
 for height in (73,111):line([(337,height),(343,height)],slate)
 label(334,90,f'{clearance:.1f} mm',8,'r')
-rect(62,1,75,9,'#DAE5E9','#94AAB7')
+rect(62,1,75,9,'#E5E5E5','#AAAAAA')
 label(81,2,'Gripper envelope',8.6)
 for x,txt,col in [(181,'TCP transfers',slate),(271,'Contours',green),(351,'Infill',orange)]:
     line([(x,6),(x+15,6)],col,1.5)

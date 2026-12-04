@@ -14,6 +14,8 @@ OpenAI ChatGPT and Codex supported research, software development, troubleshooti
 
 ## Corrections that affected the report
 
+The final prose revision used Write Like Me and HumanWriting with the author's local academic writing profile. Two candidate passes were compared with the preceding draft. Checks preserved the measurements, names, links and qualifications, and screened for phrase reuse from the style reference. The reference was used for writing style only. The report's layout was also compared with the supplied Overleaf laboratory template.
+
 - **Physical evidence.** The November video shows the contour job completing. The later infill option and recorder have separate simulation and protocol evidence. The recording contains no physical trajectory samples from which to calculate RMS or peak error.
 - **Controller behavior.** The archived pendant uses `movej` with zero blend radius. Path blending and learned control are possible extensions. The report makes no claim of automatic avoidance of every singularity or of measured smoothness on the physical arm.
 - **Error definitions.** Distance to the active stroke and distance to a simultaneous target answer different questions. Only the common geometric metric supports a direct comparison between the physics runs. The Ethernet estimates use sparse controller reports and exclude ambiguous transitions.

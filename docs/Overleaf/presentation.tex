@@ -7,6 +7,7 @@
   \usepackage[utf8]{inputenc}
   \usepackage[T1]{fontenc}
   \usepackage{times}
+  \newcommand{\coverfont}{\fontfamily{cmr}\selectfont}
 \else
   \usepackage{lmodern}
   \usepackage{fontspec}
@@ -15,6 +16,8 @@
     ItalicFont=texgyretermes-italic.otf,
     BoldItalicFont=texgyretermes-bolditalic.otf]
   \setmonofont{lmmono10-regular.otf}[Scale=0.92]
+  \newfontfamily\coverfont{lmroman12-regular.otf}[
+    BoldFont=lmroman12-bold.otf,ItalicFont=lmroman10-italic.otf]
 \fi
 \renewcommand{\sfdefault}{\rmdefault}
 \usepackage[margin=1in,headheight=16pt]{geometry}
@@ -22,11 +25,11 @@
 \DeclareMathSizes{10}{10}{7}{7}
 \DeclareMathSizes{9}{9}{7}{7}
 \usepackage{hyperref}
-\definecolor{ink}{HTML}{183447}
+\definecolor{ink}{HTML}{000000}
 \definecolor{trace}{HTML}{126D58}
 \definecolor{fillink}{HTML}{A4471E}
-\definecolor{slate}{HTML}{516875}
-\hypersetup{colorlinks=true,allcolors=trace,pdfborder={0 0 0},pdfauthor={José Abel Ramírez García},pdftitle={Layered Air Tracing with a UR5 and a Mobile Manipulator | Presentation summary}}
+\definecolor{slate}{HTML}{404040}
+\hypersetup{colorlinks=true,allcolors=black,pdfborder={0 0 0},pdfauthor={José Abel Ramírez García},pdftitle={Layered Air Tracing with a UR5 and a Mobile Manipulator | Presentation summary}}
 % URLs have visible text and copyable punctuation for print and Blackboard.
 \urlstyle{same}
 \makeatletter
@@ -34,12 +37,12 @@
 \makeatother
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}O26-LRT4032-1\quad TEMAS SELECTOS 2}
-\fancyhead[R]{\small\sffamily\color{ink}Presentation summary}
-\fancyfoot[C]{\small\sffamily\color{slate}Applied Robotics\enspace $\cdot$ \enspace UDLAP\enspace $\cdot$ \enspace Fall 2026}
+\fancyhead[L]{\small O26-LRT4032-1}
+\fancyhead[R]{\small Final Project: Presentation summary}
+\fancyfoot[C]{\small Temas Selectos 2, UDLAP}
 \fancyfoot[R]{\small\thepage}
-\renewcommand{\headrulewidth}{.75pt}
-\renewcommand{\footrulewidth}{.65pt}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{1pt}
 \graphicspath{{figures/}}
 \setlength{\columnsep}{.25in}
 \setlength{\multicolsep}{7pt}
@@ -60,8 +63,8 @@
 \newcommand{\sub}[1]{\refstepcounter{subsection}\par\medskip
   {\noindent\textit{\thesubsection.\enspace #1}\par}\nobreak\smallskip\nobreak}
 \newcommand{\aside}[1]{\par\smallskip{\noindent\sffamily\small\bfseries\color{ink}#1\par}\nobreak\smallskip\nobreak}
-\newcommand{\appendtitle}[2]{\par\noindent{\color{slate}\small\sffamily APPENDIX #1}\par
-  \noindent{\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\appendtitle}[2]{\par\noindent{\small APPENDIX #1}\par
+  \noindent{\large\bfseries #2\par}\medskip}
 \newcommand{\fig}[3]{\par\noindent\begin{minipage}{\linewidth}
 \centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}
 \captionof{figure}{#3}\end{minipage}\par}
@@ -77,7 +80,7 @@
 \noindent{\large\textit{Laboratory demonstration\enspace$\cdot$\enspace 26 November 2026}}\par\medskip
 \noindent{\Huge\color{ink}\bfseries The rail clip on the UR5}\par\smallskip
 \noindent{\large\Authors}\par\medskip
-\noindent We showed the professor how an STL becomes a sequence of joint targets and ran that sequence on the physical UR5. The robot finished the job. The professor's observation concerned what we had asked it to do. We had sent the outline of the clip at each height and left the interior empty.\par
+\noindent We showed the professor how an STL becomes a sequence of joint targets and ran that sequence on the physical UR5. The robot finished the job, but the professor pointed out that we had sent only the outline of the clip at each height. The interior remained empty.\par
 \bigskip
 \noindent\begin{minipage}[c]{.52\linewidth}
 \centering\photo{ur5.jpg}{2.50in}
@@ -127,7 +130,7 @@ Contours + infill & 13 & 101 & 5.273~m\\
 For the fixed UR5, MoveIt~2 computes joint references and Gazebo reports the arm's response. With the Z1 on the B1, we also have to shift weight, walk to the table and hold a four-foot stance. MuJoCo lets us see how a small change in body pose affects the tool. Both simulations use the same workpiece coordinates and ROS~2 job interface.
 \end{minipage}\par\bigskip
 \aside{What we can measure now}
-\noindent The new recorders preserve individual samples. In simulation we can locate the stroke with the largest error and compare it with the plan. On the UR5, the Ethernet reports are sparser, so some movements will have no usable error sample. The new infill route and its measurements are follow-up simulation work.
+\noindent The new recorders preserve individual samples. In simulation, we can locate the stroke with the largest error and compare it with the plan. The UR5 Ethernet reports are sparser, so some movements will have no usable error sample. The new infill route and its measurements belong to the simulation work performed after the demonstration.
 \medskip
 \noindent On the combined job, the geometric RMS error was 0.624~mm on the simulated UR5 and 0.218~mm on the B1 + Z1. Each robot completed 114 process strokes.
 \vfill

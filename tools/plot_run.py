@@ -8,12 +8,12 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 
 
-INK = "#183447"
-GREEN = "#18785E"
-ORANGE = "#BA5321"
-SLATE = "#627887"
-PURPLE = "#815A99"
-BLUE = "#2879A7"
+INK = "#000000"
+GREEN = "#376541"
+ORANGE = "#A65323"
+SLATE = "#666666"
+CHARCOAL = "#333333"
+BROWN = "#805534"
 
 
 def save(fig, path):
@@ -23,7 +23,7 @@ def save(fig, path):
 
 def grid(ax):
     ax.set_axisbelow(True)
-    ax.grid(color="#E0E8EB", linewidth=.5)
+    ax.grid(color="#E4E4E4", linewidth=.5)
     ax.tick_params(length=2)
 
 
@@ -81,7 +81,7 @@ def joints_plot(path, joints):
 
 def route_plot(path, route, approach):
     """Orthographic projections of every command, separating the larger lead-in."""
-    colors = dict(contour=GREEN, infill=ORANGE, travel=SLATE, approach=BLUE, retract=PURPLE)
+    colors = dict(contour=GREEN, infill=ORANGE, travel=SLATE, approach=BROWN, retract=CHARCOAL)
     points = np.array([[float(row[k+"_m"])*1000 for k in "xyz"] for row in route])
     types = np.array([r["kind"] if r["phase"]=="trace" else r["phase"] for r in route[1:]])
     count = 2 if approach is None else 3
@@ -90,7 +90,7 @@ def route_plot(path, route, approach):
     if approach is not None:
         ax = axes[0]
         xy = approach[:,[0,2]]*1000
-        ax.plot(*xy.T, color=BLUE, lw=1.4)
+        ax.plot(*xy.T, color=BROWN, lw=1.4)
         ax.scatter(*xy[0], color=INK, s=14, zorder=4)
         ax.scatter(*xy[-1], color=GREEN, marker="s", s=14, zorder=4)
         ax.set(title="Initial approach", ylabel="Z (mm)")
