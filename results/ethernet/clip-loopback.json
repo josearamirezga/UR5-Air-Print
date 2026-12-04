@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "contours",
+    "backend": "loopback",
+    "planned_sha256": "cc130a70fbdeab128b8c45babf23aff29ff884827d979209503c491f781e1c0e",
+    "completed_rows": 1494,
+    "completed_strokes": {
+      "contour": 13,
+      "infill": 0
+    }
+  },
+  {
+    "mode": "infill",
+    "backend": "loopback",
+    "planned_sha256": "722d2d0deadfc83c27645c9137a131c9344ceffe33ea7fa72690b19a9424c43c",
+    "completed_rows": 6324,
+    "completed_strokes": {
+      "contour": 13,
+      "infill": 101
+    }
+  }
+]

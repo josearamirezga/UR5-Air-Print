@@ -1,0 +1,137 @@
+% !TeX program = xelatex
+% Adapted from the supplied UDLAP laboratory report template.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[english]{babel}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{times}
+\else
+  \usepackage{lmodern}
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}[Scale=0.92]
+\fi
+\renewcommand{\sfdefault}{\rmdefault}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,multicol,fancyhdr,tabularx,booktabs,array,caption,xcolor}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{9}{7}{7}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183447}
+\definecolor{trace}{HTML}{126D58}
+\definecolor{fillink}{HTML}{A4471E}
+\definecolor{slate}{HTML}{516875}
+\hypersetup{colorlinks=true,allcolors=trace,pdfborder={0 0 0},pdfauthor={José Abel Ramírez García},pdftitle={Layered Air Tracing with a UR5 and a Mobile Manipulator | Presentation summary}}
+% URLs have visible text and copyable punctuation for print and Blackboard.
+\urlstyle{same}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\-\do\_\do\?\do\=\do\:\do\/}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}O26-LRT4032-1\quad TEMAS SELECTOS 2}
+\fancyhead[R]{\small\sffamily\color{ink}Presentation summary}
+\fancyfoot[C]{\small\sffamily\color{slate}Applied Robotics\enspace $\cdot$ \enspace UDLAP\enspace $\cdot$ \enspace Fall 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.75pt}
+\renewcommand{\footrulewidth}{.65pt}
+\graphicspath{{figures/}}
+\setlength{\columnsep}{.25in}
+\setlength{\multicolsep}{7pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{.7em}
+\captionsetup{font=small,labelsep=period,skip=5pt,hypcap=false}
+\captionsetup[table]{name=TABLE,position=top}
+\captionsetup[figure]{name=Fig.}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{TABLE}
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\newcommand{\mainsec}[1]{\refstepcounter{section}\par\vspace{3pt}
+  {\centering\color{ink}\large\scshape\thesection.\enspace #1\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\refstepcounter{subsection}\par\medskip
+  {\noindent\textit{\thesubsection.\enspace #1}\par}\nobreak\smallskip\nobreak}
+\newcommand{\aside}[1]{\par\smallskip{\noindent\sffamily\small\bfseries\color{ink}#1\par}\nobreak\smallskip\nobreak}
+\newcommand{\appendtitle}[2]{\par\noindent{\color{slate}\small\sffamily APPENDIX #1}\par
+  \noindent{\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\fig}[3]{\par\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}
+\captionof{figure}{#3}\end{minipage}\par}
+\newcommand{\repo}{\url{https://github.com/josearamirezga/UR5-Air-Print}}
+\newcommand{\Authors}{José Abel Ramírez García}
+\newcommand{\Tit}{Layered Air Tracing with a UR5 and a Mobile Manipulator}
+\newcommand{\entry}[2]{\noindent\textbf{#1.} #2\par\smallskip}
+\newcommand{\resource}[2]{\noindent\textbf{#1}\quad #2\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabfont}{\small\renewcommand{\arraystretch}{1.15}}
+\newcommand{\photo}[2]{\noindent\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}}
+\begin{document}
+\noindent{\large\textit{Laboratory demonstration\enspace$\cdot$\enspace 26 November 2026}}\par\medskip
+\noindent{\Huge\color{ink}\bfseries The rail clip on the UR5}\par\smallskip
+\noindent{\large\Authors}\par\medskip
+\noindent We showed the professor how an STL becomes a sequence of joint targets and ran that sequence on the physical UR5. The robot finished the job. The professor's observation concerned what we had asked it to do. We had sent the outline of the clip at each height and left the interior empty.\par
+\bigskip
+\noindent\begin{minipage}[c]{.52\linewidth}
+\centering\photo{ur5.jpg}{2.50in}
+\end{minipage}\hfill\begin{minipage}[c]{.455\linewidth}
+\centering\photo{route.jpg}{1.60in}\par\smallskip
+\photo{complete.jpg}{.39in}\par\smallskip
+\photo{targets.jpg}{.27in}
+\end{minipage}
+\captionof{figure}{The red pointer moves above the worktable. The opening preview and the final status come from the same lab recording.}
+\bigskip
+\aside{Three moments in the recording}
+\noindent{\renewcommand{\arraystretch}{1.32}\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Time & What the camera records\\
+\midrule
+00:00 & The live Ethernet interface shows the clip, 1~mm layers, 0.1~mm contour tolerance and 13 planned contours.\\
+00:05--02:29 & The gripper carries the pointer above the table as the arm follows the job.\\
+02:32 & \textit{Trace complete}. The counter reaches 1,494 of 1,494 joint targets.\\
+\bottomrule
+\end{tabularx}}\par\bigskip
+\noindent The program displayed the tool position but saved no run history. We can document completion from the video. We cannot assign the physical run a tracking error or claim that it included infill.
+\bigskip
+\aside{How the run was prepared}
+\noindent The slicer intersects the STL with a horizontal plane at each layer. The offline solver converts the resulting tool poses to six joint angles and checks the route, including the gripper and the return motion. The Ethernet application supplies the targets. The UR5 controller executes the joint moves.
+\vfill
+\noindent\textbf{Project code and report}\quad\repo\par\medskip
+
+\clearpage
+\noindent{\large\textit{Follow-up work\enspace$\cdot$\enspace December 2026}}\par\medskip
+\noindent{\Huge\color{ink}\bfseries Adding the interior strokes}\par\medskip
+\noindent The updated slicer can trace just the perimeters or add a hatch clipped to each section. The direction alternates every layer. A connector must stay inside the part. When it cannot, the tool lifts 35~mm to reach the next stroke.\par\medskip
+\fig{clip_sections.pdf}{2.06in}{Odd and even layers use different hatch directions. At the last plane only the raised tip of the left jaw remains.}
+\medskip
+\noindent{\renewcommand{\arraystretch}{1.20}\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Plan on the original clip & Contours & Infill strokes & Process length\\
+\midrule
+Contours only & 13 & 0 & 2.268~m\\
+Contours + infill & 13 & 101 & 5.273~m\\
+\bottomrule
+\end{tabularx}}\par
+\bigskip
+\noindent\begin{minipage}[c]{.38\linewidth}
+\centering\photo{b1-dock.png}{2.04in}\par\small Mobile rail-clip test in RViz
+\end{minipage}\hfill\begin{minipage}[c]{.57\linewidth}
+\aside{Why use two simulators?}
+For the fixed UR5, MoveIt~2 computes joint references and Gazebo reports the arm's response. With the Z1 on the B1, we also have to shift weight, walk to the table and hold a four-foot stance. MuJoCo lets us see how a small change in body pose affects the tool. Both simulations use the same workpiece coordinates and ROS~2 job interface.
+\end{minipage}\par\bigskip
+\aside{What we can measure now}
+\noindent The new recorders preserve individual samples. In simulation we can locate the stroke with the largest error and compare it with the plan. On the UR5, the Ethernet reports are sparser, so some movements will have no usable error sample. The new infill route and its measurements are follow-up simulation work.
+\medskip
+\noindent On the combined job, the geometric RMS error was 0.624~mm on the simulated UR5 and 0.218~mm on the B1 + Z1. Each robot completed 114 process strokes.
+\vfill
+\noindent\textbf{Rail-clip source}\par
+\noindent\url{https://cults3d.com/es/modelo-3d/herramientas/clip-double-inverse-rail-alu-20x20mm}
+
+\end{document}

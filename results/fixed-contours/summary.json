@@ -1,0 +1,91 @@
+{
+  "mode": "fixed",
+  "stl": "clip.stl",
+  "units": "mm",
+  "simulated_peer": false,
+  "started_utc": "2026-12-04T04:45:35.936911+00:00",
+  "pattern": "contours",
+  "input_sha256": "4e6ab949805e761b0b4771a7422c5e7485e85644378a279c3a8f3291c9646490",
+  "layers": 13,
+  "contours": 13,
+  "length_m": 2.2681365880399427,
+  "dimensions_mm": [
+    44.18499946594238,
+    17.300000190734863,
+    12.10400009155329
+  ],
+  "scale": 1.0,
+  "layer_offsets_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "layer_mm": 1.0,
+  "spacing_mm": 1.0,
+  "speed_m_s": 0.035,
+  "lift_m": 0.035,
+  "workpiece_origin_m": [
+    0.46,
+    -0.15,
+    0.075
+  ],
+  "infill_strokes": 0,
+  "strokes": 13,
+  "contour_length_m": 2.2681365880399427,
+  "infill_length_m": 0.0,
+  "geometric_error": "nearest point on active stroke, 3D, equally weighted trace samples",
+  "completed_infill_strokes": 0,
+  "engine": "Gazebo Harmonic / MoveIt 2",
+  "model": "UR5 CB3",
+  "package_versions": {
+    "ur_description": "3.6.1",
+    "ur_simulation_gz": "2.6.0",
+    "ur_moveit_config": "3.10.0",
+    "moveit_core": "2.12.4",
+    "gz_sim_vendor": "0.0.13"
+  },
+  "tcp_offset_m": 0.174,
+  "gripper_mass_kg": 0.45,
+  "error_metric": "measured TCP distance to active stroke",
+  "min_floor_m": 0.07549918604981432,
+  "samples": 8825,
+  "squared_error_sum": 0.004696116803439517,
+  "peak_error_m": 0.0018931202247329082,
+  "completed_contours": 13,
+  "sim_seconds": 99.797,
+  "last_phase": "retract",
+  "last_layer": 13,
+  "last_contour": 13,
+  "rms_error_m": 0.0007294778141997034,
+  "tracking": {
+    "geometric": {
+      "contour": {
+        "samples": 8825,
+        "peak_m": 0.0018931202247329082,
+        "layer": 3,
+        "stroke": 3,
+        "clock_s": 33.221,
+        "xyz_m": [
+          0.014961235188630295,
+          0.0005070204125967592,
+          0.002505181022369282
+        ],
+        "rms_m": 0.0007294778141997034
+      }
+    }
+  },
+  "passed": true,
+  "message": "Trace complete",
+  "elapsed_s": 372.61487731400007,
+  "cancelled": false
+}

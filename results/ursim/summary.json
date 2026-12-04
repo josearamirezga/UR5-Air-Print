@@ -1,0 +1,67 @@
+{
+  "backend": "ursim",
+  "outcome": "completed",
+  "input_sha256": "b1ec017ad0c457b1110868cce1cc08314744425ea7175b2145562556356d1fc5",
+  "planned_sha256": "74e5e3ae166962f96f8f63b1a49d0349c2448cc2a908894a4c589f308cf3e257",
+  "planned_rows": 52,
+  "completed_rows": 52,
+  "fault": 0,
+  "samples": 146,
+  "ambiguous_samples": 53,
+  "unobserved_row_transitions": 1,
+  "gaps_over_0_5_s": 0,
+  "longest_gap_s": 0.26372006099995815,
+  "error_metric": "Sampled TCP distance to active Cartesian segment in Base. Only consecutive running reports with the same completed-row index qualify.",
+  "clock": "PC receipt time",
+  "started_utc": "2026-12-04T04:50:15.132+00:00",
+  "sampled_cross_track": {
+    "all": {
+      "samples": 64,
+      "squared_sum_m2": 3.5496120570111748e-06,
+      "rms_error_m": 0.00023550517699362706,
+      "peak_error_m": 0.00040417100192582136,
+      "peak_location": {
+        "elapsed_s": 7.320950043000039,
+        "row": 9,
+        "layer": 1,
+        "stroke": 1,
+        "kind": "contour"
+      }
+    },
+    "contour": {
+      "samples": 25,
+      "squared_sum_m2": 1.5957911620364664e-06,
+      "rms_error_m": 0.00025264925584980193,
+      "peak_error_m": 0.00040417100192582136,
+      "peak_location": {
+        "elapsed_s": 7.320950043000039,
+        "row": 9,
+        "layer": 1,
+        "stroke": 1,
+        "kind": "contour"
+      }
+    },
+    "infill": {
+      "samples": 39,
+      "squared_sum_m2": 1.9538208949747075e-06,
+      "rms_error_m": 0.00022382576184616938,
+      "peak_error_m": 0.00034587871997595525,
+      "peak_location": {
+        "elapsed_s": 22.635774843000036,
+        "row": 37,
+        "layer": 1,
+        "stroke": 2,
+        "kind": "infill"
+      }
+    }
+  },
+  "completed_strokes": {
+    "contour": 1,
+    "infill": 1
+  },
+  "planned_trace_rows": 45,
+  "trace_rows_with_estimate": 45,
+  "message": "Trace complete",
+  "ended_utc": "2026-12-04T04:50:48.480+00:00",
+  "elapsed_s": 33.34845099900008
+}

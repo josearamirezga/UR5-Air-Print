@@ -1,0 +1,62 @@
+Panels: []
+Visualization Manager:
+  Global Options:
+    Fixed Frame: world
+    Background Color: 40; 43; 47
+    Frame Rate: 8
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Floor
+    Enabled: true
+    Cell Size: 0.25
+  - Class: rviz_default_plugins/RobotModel
+    Name: Robot
+    Enabled: true
+    Description Topic:
+      Value: /robot_description
+      Durability Policy: Transient Local
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Print paths
+    Enabled: true
+    Topic:
+      Value: /airprint/markers
+      Durability Policy: Transient Local
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Target Frame: world
+      Distance: 1.4
+      Pitch: 0.43
+      Yaw: 0.9
+      Focal Point:
+        X: 0.21
+        Y: -0.08
+        Z: 0.25
+    Saved:
+    - Class: rviz_default_plugins/Orbit
+      Name: Print detail
+      Target Frame: workpiece
+      Distance: 0.28
+      Pitch: 0.7
+      Yaw: 0.9
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.025
+    - Class: rviz_default_plugins/Orbit
+      Name: Station overview
+      Target Frame: world
+      Distance: 3
+      Pitch: 0.45
+      Yaw: 0.9
+      Focal Point:
+        X: 0.4
+        Y: 0
+        Z: 0.4
+Window Geometry:
+  Width: 925
+  Height: 752
+  X: 0
+  Y: 0
+  Hide Left Dock: true
+  Hide Right Dock: true

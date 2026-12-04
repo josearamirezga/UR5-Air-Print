@@ -1,0 +1,101 @@
+{
+  "mode": "fixed",
+  "stl": "clip10.stl",
+  "units": "mm",
+  "simulated_peer": false,
+  "started_utc": "2026-12-04T04:51:57.699605+00:00",
+  "pattern": "infill",
+  "input_sha256": "ef03f71c4f969ed8e44aab305a90b4a715d7d21e5b6fb3807299c497115e4cbc",
+  "layers": 10,
+  "contours": 10,
+  "length_m": 3.194272598877039,
+  "dimensions_mm": [
+    36.504459381103516,
+    14.29279613494873,
+    10.0
+  ],
+  "scale": 1.0,
+  "layer_offsets_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "layer_mm": 1.0,
+  "spacing_mm": 1.0,
+  "speed_m_s": 0.035,
+  "lift_m": 0.035,
+  "workpiece_origin_m": [
+    0.46,
+    -0.15,
+    0.075
+  ],
+  "infill_strokes": 60,
+  "strokes": 70,
+  "contour_length_m": 1.5379280881387003,
+  "infill_length_m": 1.6563445107383385,
+  "geometric_error": "nearest point on active stroke, 3D, equally weighted trace samples",
+  "completed_infill_strokes": 60,
+  "engine": "Gazebo Harmonic / MoveIt 2",
+  "model": "UR5 CB3",
+  "package_versions": {
+    "ur_description": "3.6.1",
+    "ur_simulation_gz": "2.6.0",
+    "ur_moveit_config": "3.10.0",
+    "moveit_core": "2.12.4",
+    "gz_sim_vendor": "0.0.13"
+  },
+  "tcp_offset_m": 0.174,
+  "gripper_mass_kg": 0.45,
+  "error_metric": "measured TCP distance to active stroke",
+  "min_floor_m": 0.07549651951417469,
+  "samples": 9457,
+  "squared_error_sum": 0.002842583613631174,
+  "peak_error_m": 0.001981401835641083,
+  "completed_contours": 10,
+  "sim_seconds": 264.922,
+  "last_phase": "retract",
+  "last_layer": 10,
+  "last_contour": 70,
+  "rms_error_m": 0.000548251627501814,
+  "tracking": {
+    "geometric": {
+      "contour": {
+        "samples": 4347,
+        "peak_m": 0.001981401835641083,
+        "layer": 10,
+        "stroke": 63,
+        "clock_s": 348.659,
+        "xyz_m": [
+          0.013712350930079664,
+          0.00021894721597465194,
+          0.009508117912018457
+        ],
+        "rms_m": 0.0006514592635405372
+      },
+      "infill": {
+        "samples": 5110,
+        "peak_m": 0.001750014635163016,
+        "layer": 1,
+        "stroke": 2,
+        "clock_s": 115.256,
+        "xyz_m": [
+          -0.013880209642433361,
+          -0.006954550354066641,
+          0.0022494243490272098
+        ],
+        "rms_m": 0.00044186945250414224
+      }
+    }
+  },
+  "passed": true,
+  "message": "Trace complete",
+  "elapsed_s": 674.2453243580001,
+  "cancelled": false
+}

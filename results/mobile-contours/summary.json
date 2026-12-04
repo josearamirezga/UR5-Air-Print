@@ -1,0 +1,143 @@
+{
+  "mode": "mobile",
+  "stl": "clip.stl",
+  "units": "mm",
+  "simulated_peer": false,
+  "started_utc": "2026-12-04T04:48:33.520175+00:00",
+  "pattern": "contours",
+  "input_sha256": "4e6ab949805e761b0b4771a7422c5e7485e85644378a279c3a8f3291c9646490",
+  "layers": 13,
+  "contours": 13,
+  "length_m": 2.2681365880399427,
+  "dimensions_mm": [
+    44.18499946594238,
+    17.300000190734863,
+    12.10400009155329
+  ],
+  "scale": 1.0,
+  "layer_offsets_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "layer_mm": 1.0,
+  "spacing_mm": 1.0,
+  "speed_m_s": 0.035,
+  "lift_m": 0.035,
+  "workpiece_origin_m": [
+    0.78,
+    0.0,
+    0.515
+  ],
+  "infill_strokes": 0,
+  "strokes": 13,
+  "contour_length_m": 2.2681365880399427,
+  "infill_length_m": 0.0,
+  "geometric_error": "nearest point on active stroke, 3D, equally weighted trace samples",
+  "completed_infill_strokes": 0,
+  "engine": "MuJoCo 3.3.7",
+  "model_revision": "learning-compliance c760e1d",
+  "spawn": [
+    -1.65,
+    0.0,
+    0.0
+  ],
+  "dt_s": 0.004,
+  "friction": 0.85,
+  "nozzle_kg": 0.12,
+  "mass_kg": 57.303720260000006,
+  "gains": {
+    "leg_kp": [
+      680,
+      740,
+      780
+    ],
+    "leg_kd": [
+      12,
+      14,
+      16
+    ],
+    "arm_kp": [
+      450,
+      530,
+      450,
+      210,
+      160,
+      100
+    ],
+    "arm_kd": [
+      16,
+      20,
+      16,
+      9,
+      7,
+      5
+    ]
+  },
+  "error_metric": "measured TCP distance to time-indexed commanded position",
+  "dock_target_x_m": 0.1,
+  "sim_seconds": 251.3159999997771,
+  "last_phase": "retract",
+  "last_layer": 13,
+  "last_contour": 13,
+  "dock_position_error_m": 0.006891960077196202,
+  "stable_before_print_s": 3.5,
+  "max_slip_m": 0.0001714536350703079,
+  "max_tilt_deg": 0.07255161068770748,
+  "min_margin_m": 0.19596962742918855,
+  "min_contact_n": 125.65633672482434,
+  "min_floor_m": 0.5152473598128102,
+  "samples": 18790,
+  "squared_error_sum": 0.020279916481185115,
+  "peak_error_m": 0.0018422192191375668,
+  "completed_contours": 13,
+  "rms_error_m": 0.0010388902992207922,
+  "max_effort_fraction": 0.39796347444996044,
+  "unintended_contacts": 0,
+  "tracking": {
+    "geometric": {
+      "contour": {
+        "samples": 18790,
+        "peak_m": 0.0012304968156115355,
+        "layer": 2,
+        "stroke": 2,
+        "clock_s": 159.07999999999205,
+        "xyz_m": [
+          -0.022259770484766905,
+          -0.0027805074862092692,
+          0.002717354350002532
+        ],
+        "rms_m": 0.0001979167233325866
+      }
+    },
+    "timed": {
+      "contour": {
+        "samples": 18790,
+        "peak_m": 0.0018422192191375668,
+        "layer": 7,
+        "stroke": 7,
+        "clock_s": 202.93599999988984,
+        "xyz_m": [
+          0.018105238674802515,
+          -0.007329619912640911,
+          0.00647450313375042
+        ],
+        "rms_m": 0.0010388902992207922
+      }
+    }
+  },
+  "passed": true,
+  "message": "Trace complete",
+  "elapsed_s": 540.775108869,
+  "cancelled": false
+}

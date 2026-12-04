@@ -1,0 +1,504 @@
+% !TeX program = xelatex
+% Adapted from the supplied UDLAP laboratory report template.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[english]{babel}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{times}
+\else
+  \usepackage{lmodern}
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}[Scale=0.92]
+\fi
+\renewcommand{\sfdefault}{\rmdefault}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,multicol,fancyhdr,tabularx,booktabs,array,caption,xcolor}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{9}{7}{7}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183447}
+\definecolor{trace}{HTML}{126D58}
+\definecolor{fillink}{HTML}{A4471E}
+\definecolor{slate}{HTML}{516875}
+\hypersetup{colorlinks=true,allcolors=trace,pdfborder={0 0 0},pdfauthor={José Abel Ramírez García},pdftitle={Layered Air Tracing with a UR5 and a Mobile Manipulator}}
+% URLs have visible text and copyable punctuation for print and Blackboard.
+\urlstyle{same}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\-\do\_\do\?\do\=\do\:\do\/}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}O26-LRT4032-1\quad TEMAS SELECTOS 2}
+\fancyhead[R]{\small\sffamily\color{ink}UR5 Air Print}
+\fancyfoot[C]{\small\sffamily\color{slate}Applied Robotics\enspace $\cdot$ \enspace UDLAP\enspace $\cdot$ \enspace Fall 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.75pt}
+\renewcommand{\footrulewidth}{.65pt}
+\graphicspath{{figures/}}
+\setlength{\columnsep}{.25in}
+\setlength{\multicolsep}{7pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{.7em}
+\captionsetup{font=small,labelsep=period,skip=5pt,hypcap=false}
+\captionsetup[table]{name=TABLE,position=top}
+\captionsetup[figure]{name=Fig.}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{TABLE}
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\newcommand{\mainsec}[1]{\refstepcounter{section}\par\vspace{3pt}
+  {\centering\color{ink}\large\scshape\thesection.\enspace #1\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\refstepcounter{subsection}\par\medskip
+  {\noindent\textit{\thesubsection.\enspace #1}\par}\nobreak\smallskip\nobreak}
+\newcommand{\aside}[1]{\par\smallskip{\noindent\sffamily\small\bfseries\color{ink}#1\par}\nobreak\smallskip\nobreak}
+\newcommand{\appendtitle}[2]{\par\noindent{\color{slate}\small\sffamily APPENDIX #1}\par
+  \noindent{\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\fig}[3]{\par\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}
+\captionof{figure}{#3}\end{minipage}\par}
+\newcommand{\repo}{\url{https://github.com/josearamirezga/UR5-Air-Print}}
+\newcommand{\Authors}{José Abel Ramírez García}
+\newcommand{\Tit}{Layered Air Tracing with a UR5 and a Mobile Manipulator}
+\newcommand{\entry}[2]{\noindent\textbf{#1.} #2\par\smallskip}
+\newcommand{\resource}[2]{\noindent\textbf{#1}\quad #2\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabfont}{\small\renewcommand{\arraystretch}{1.15}}
+\newcommand{\photo}[2]{\noindent\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\Huge\textbf{Universidad de las Américas Puebla}}\\[.35cm]
+\rule{\linewidth}{1.2mm}\\[.8cm]
+{\LARGE\textbf{O26-LRT4032-1 TEMAS SELECTOS 2}}\\[.3cm]
+{\Large\textit{Applied Robotics \enspace$\cdot$\enspace Final Project}}\\[1.25cm]
+{\huge\bfseries \Tit\par}
+\vspace{.35cm}
+{\large STL contours, infill and joint control in ROS 2\par}
+\vfill
+{\large\textbf{Public edition}}\\[4pt]{\large José Abel Ramírez García}\\[14pt]
+{\large \textbf{Professor}}\\[4pt]
+{\large Dra. Alejandra Hernández Sánchez\par}
+\vfill
+\rule{8cm}{.4pt}\\[.35cm]
+{\large Departamento de Computación, Electrónica y Mecatrónica\\
+Puebla, México\quad$\cdot$\quad Fall 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\begin{center}
+{\LARGE\bfseries \Tit\par}\vspace{5pt}
+{\large \Authors\par}
+\textit{Universidad de las Américas Puebla, Puebla, México}
+\end{center}
+\noindent\textbf{\textit{Abstract---}A six-axis UR5 followed the layered outline of a rail clip in the laboratory. The Ethernet operator reported 1,494 of 1,494 joint targets completed. As the professor pointed out, the trajectory left the interior empty. We added alternating interior strokes to the shared slicer, increasing the planned trace length from 2.268 to 5.273~m. With infill enabled, the simulated root mean square distance to the active stroke was 0.624~mm on the fixed UR5 and 0.218~mm on a Unitree Z1 arm carried by a B1 quadruped. We have no physical tracking measurements from the contour demonstration.}\par
+\smallskip\noindent\textit{Index Terms---}STL slicing, inverse kinematics, joint control, mobile manipulation, ROS~2.
+\mainsec{Task and system architecture}
+\begin{multicols}{2}
+\sub{What the tool must do}
+A triangular mesh describes the part. To move a robot, we need tool poses and timed joint references. We generate both from the STL and label each move so raised travel between strokes leaves a gap. The tool traces in air without depositing material.
+
+The slicer decides \emph{where} each stroke begins and ends. The robot-specific solver decides \emph{how} the tool center point (TCP) can reach it. We keep the workpiece coordinates fixed and change the robot underneath the tool.
+\sub{Three execution paths}
+An Ubuntu operator or terminal client submits a cancellable \texttt{TraceJob} action. The ROS~2 server slices the mesh, publishes status and progress, and dispatches a simulation. RViz draws the robot using its description and coordinate transforms. The server publishes planned and measured paths as markers.
+
+For the laboratory route, a separate Python application requests a full path check from a local MoveIt worker and serves approved joint targets to the UR5 pendant over Ethernet. The robot's own controller executes the moves. The fixed simulator, mobile simulator and hardware route each use their own placement and motion model.
+\sub{Test pieces and the sequence of trials}
+Development began with a 140~mm square to check the approach, four corners and withdrawal. A nonprismatic $65\times65\times59.13$~mm printer-test mesh then exercised the slicer on changing cross sections, holes and disconnected loops. Its 60 layers contain 281 contours. These earlier benchmarks fit the original $140\times140\times80$~mm workspace limit and exceed the course piece dimensions.
+
+The laboratory used a double clip for an aluminum rail. A line that crosses a jaw opening would produce an incorrect stroke even if the arm tracked it perfectly. The later comparisons use the original part and a uniformly scaled, 10~mm-high version.
+
+We found one zero-area triangle in the original clip and two after scaling. Splitting each affected edge at its existing intermediate vertex preserves the surface. Exact triangle tests on these copies found 1,929 closed, consistently oriented edges and zero self-intersections. Slicing the two copies reproduced both original paths point for point.
+\end{multicols}
+\vfill
+\captionof{table}{Where motion is planned, executed and observed}
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule
+System & Reference generation & Execution & Evidence\\
+\midrule
+UR5 simulation & MoveIt~2 approach and Cartesian segments & Joint trajectory controller in Gazebo Harmonic & Simulated joints and reconstructed TCP\\
+B1 + Z1 simulation & Crawl, dock selection and numerical arm IK & Joint torque control and contacts in MuJoCo & Simulated TCP, stance and foot loads\\
+Laboratory UR5 & Offline joint route in the UR5 Base frame & Pendant program and robot controller & Video, route preview and completion counter\\
+\bottomrule
+\end{tabularx}}
+\par\bigskip
+\noindent\textbf{Project source and reproduction instructions}\quad\repo
+\clearpage
+
+\mainsec{STL sections and interior strokes}
+\fig{clip_geometry.pdf}{2.78in}{Rail clip from design 81169 [1]. The stack separates the sections vertically for inspection. The final section samples only the raised tip.}
+\begin{multicols}{2}
+\sub{Layer planes}
+The source file is \textit{clip double inverse rail alu 20x20mm.stl}. The rail designation describes the mating profile. Interpreted in millimetres, the part measures $44.185\times17.300\times12.104$. The slicer centers the mesh in $x,y$ and places its lowest point at $z=0$. For fitted height $H$ and layer pitch $d$, the plane in interval $i$, counting from zero, is
+\begin{equation}
+ z_i=\tfrac12\left(id+\min\{(i+1)d,H\}\right).
+\end{equation}
+With $d=1$~mm, the first 12 planes run from 0.5 to 11.5~mm and the last is at 12.052~mm. Edge intersections form closed loops. The slicer rejects open or branching sections and retries a coplanar face up to 0.001~mm higher, recording the offset.
+\sub{Contours only or contours with infill}
+The first mode follows every boundary. The second adds parallel rows at a 1~mm pitch, alternating along $x$ and $y$ on successive layers. Pairing sorted edge crossings by parity preserves holes and separates disconnected spans. The ends are inset by the smaller of one fifth of the pitch and one quarter of the span.
+
+Short connectors join adjacent rows only if they stay inside the boundary. Otherwise the tool retracts 35~mm, travels above the next start, and descends. This reduces lifts without drawing across the clip openings. A 1~mm pitch puts multiple passes through the wider walls. Here density refers to the spacing of air traces.
+
+An independent parity test sampled each hatch and connector at 51 positions, including both ends. All 64,209 samples on the original part and 44,268 on the reduced part lay inside their sections.
+\end{multicols}
+\vfill
+\fig{clip_sections.pdf}{2.28in}{Workpiece coordinates. The two infill orientations cover the interior differently. Only process strokes contribute to the traced length.}
+\clearpage
+
+\mainsec{UR5 kinematics and joint control}
+\begin{multicols}{2}
+\sub{Frames and forward kinematics}
+Let \({}^{A}T_{B}\) map coordinates from frame $B$ into $A$. Use $W$ for the simulation world, $B$ for the controller Base frame, $P$ for the workpiece, $F$ for \texttt{tool0} and $T$ for the TCP. In Gazebo the piece origin is $(460,-150,75)$~mm in $W$. The TCP lies 174~mm along the local tool axis. The target orientation points that axis down. One pose constraint is
+\begin{equation}
+{}^{B}T_F(q)\,{}^{F}T_T
+  =({}^{W}T_B)^{-1}\,{}^{W}T_P\,{}^{P}T_T .
+\end{equation}
+The left side gives forward kinematics (FK). The program multiplies fixed link transforms and rotations about the six URDF joint axes in order [2]. It converts millimetres to metres and uses radians. Solving for $q$ given the right side is inverse kinematics (IK). World axes and controller Base axes are kept distinct.
+
+\sub{Gazebo control loop}
+MoveIt~2 solves the first reachable tool pose from the current joint state and plans a collision-checked approach. Subsequent Cartesian requests start from the measured joints and use a maximum 3~mm step. Incomplete paths are rejected. The program checks gripper clearance, then retimes the trajectory for a nominal 35~mm/s tool speed while retaining longer intervals required by the planner.
+
+The joint trajectory controller [3] interpolates the six time-stamped joint references. Gazebo advances the simulated arm, and FK converts joint feedback into tool positions. Appendix~A checks five poses across multiple layers and examines joint tracking.
+
+\sub{Offline planning for Ethernet}
+The hardware planner starts from the reported ready pose. At each target it seeds IK with the previous solution and iterates a damped Jacobian update
+\begin{equation}
+ \Delta q=J^\top(JJ^\top+10^{-5}I)^{-1}e ,
+\end{equation}
+using translation and angle--axis errors in $e$. The largest increment is limited to 0.12~rad. Intermediate joint interpolation is subdivided if its Cartesian deviation exceeds 0.6~mm or its angular deviation exceeds 0.012~rad at a sampled point.
+
+Feasibility checks include joint limits, collisions and a 50~mm minimum clearance above the modeled table. Near a singularity, a small tool displacement can require large joint motion. The solver screens elbow and wrist alignment and requires $\sigma_{\min}/\sigma_{\max}\geq0.02$ after normalizing the translational Jacobian rows by 0.5~m. This ratio depends on the normalization.
+\end{multicols}
+\vfill
+\fig{route_plot.pdf}{3.10in}{Simulated UR5 route for the original clip. The lifted connections place the next approach above its own stroke.}
+\clearpage
+
+\mainsec{Mobile extension on four legs}
+\noindent\begin{minipage}[c]{.49\linewidth}
+\centering\photo{b1-spawn.png}{2.39in}\par\small (a) Travel posture
+\end{minipage}\hfill\begin{minipage}[c]{.49\linewidth}
+\centering\photo{b1-dock.png}{2.39in}\par\small (b) Four-foot stance at the station
+\end{minipage}
+\captionof{figure}{RViz views from the rail-clip infill run. The arm folds over the trunk for travel and unfolds after docking. The free base remains subject to gravity and contact forces.}
+\begin{multicols}{2}
+\sub{Source of the model and gait}
+The combined Unitree model comes from Portela \textit{et al.} [4]. Its joint limits, masses, inertias and meshes describe the B1 with a Z1 on its back. The project replaces the gripper with a 120~g simulated nozzle and adds simple collision shapes. The walking gait is project code in \texttt{walker.py}. The robot runs a timed crawl with feedback. No learned policy or vision-language model is loaded.
+
+Fahmi \textit{et al.} [5] motivate distributing a body wrench over the supporting feet. Their whole-body optimization is more comprehensive than the least-squares allocation used here. Liu \textit{et al.} [6] identify the sensitivity of simulated locomotion to contact conditions. Here the floor is level, the contact friction coefficient is 0.85 and the MuJoCo integration step is 4~ms.
+
+\sub{How it walks and stops}
+The launch accepts an explicit pose or a reproducible start 2--3~m from the station. The table top is centered at $(0.78,0,0.48)$~m and the workpiece origin is 35~mm above it. The robot approaches a dock from which the arm can reach the entire job. A cycle advances at most 0.13~m and turns at most 0.21~rad. The body shifts toward the three supporting feet before each lift. The swing order is front right, rear left, front left, rear right.
+
+Each weight shift lasts 0.66~s and each swing 0.56~s. A final 0.60~s body adjustment brings the cycle to 5.48 simulated seconds. The interpolation $3t^2-2t^3$ has zero slope at both ends of a normalized interval. A faster crawl leaves less time to transfer load before a foot lifts.
+
+\sub{How the tool stays on the part}
+For support foot $j$, let $f_j$ be its contact force and $r_j$ its lever arm from the loaded center of mass. A least-squares solve approximates the body force and moment demanded by position, velocity and attitude feedback,
+\begin{equation}
+ \sum_j f_j \simeq F_d,\qquad
+ \sum_j r_j\times f_j \simeq M_d .
+\end{equation}
+The controller clips normal force at zero and limits tangential force by friction. The leg torques combine joint proportional--derivative feedback and bias compensation with the contact term $-J_j^\top f_j$. Motor limits are applied last. Clipping can leave a residual body wrench.
+
+At the dock, all four feet must carry more than 5~N each for one simulated second. Roll and pitch must stay within $2^\circ$, with the projected center of mass at least 20~mm inside the support polygon. The arm solver updates the TCP target using the measured base pose. Contact loss, excessive tilt or foot slip above 5~mm interrupts the trace.
+\end{multicols}
+\vfill
+\noindent\textbf{Gait implementation}\quad\texttt{walk\_to()} and \texttt{step()}\par
+\noindent\url{https://github.com/josearamirezga/UR5-Air-Print/blob/main/src/airprint/airprint/walker.py}
+\clearpage
+
+\mainsec{Simulation results on the rail clip}
+\begin{multicols}{2}
+\sub{Comparable errors}
+For each process sample let $p_i$ be the simulated TCP in the workpiece frame and $S_i$ the segments of the active stroke. We measure geometric error by projecting onto those segments,
+\begin{equation}
+ e_i=\min_{s\in S_i}\|p_i-s\|_2,\quad
+ e_{\mathrm{RMS}}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}e_i^2}.
+\end{equation}
+Here $s$ ranges over all points on the stroke. Peak error is $\max_i e_i$. The clocks and sampling rates differ between engines, so these statistics describe the samples in each run.
+
+This distance is one-sided. A nozzle can cut a corner and remain close to one of the adjoining edges. Low RMS alone does not establish that the tool visited the tip of a narrow feature.
+
+\columnbreak
+\sub{What counts as a completed stroke?}
+Perimeters are closed loops. An interior stroke can contain several connected hatch rows. We count a stroke when the retract finishes and exclude lifted travel from process error. B1 + Z1 also records distance to the simultaneous target. If the nozzle follows the right line late, that delay contributes to timed error even when geometric error is small.
+
+We repeated the fixed-arm check on a version reduced by $10/12.104$ along every axis. It measures $36.504\times14.293\times10.000$~mm and fits the $60\times60\times10$~mm course volume.
+\end{multicols}
+\captionof{table}{Geometric tracking error during process motion. C denotes contours and I denotes infill.}
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}Ylrrrrrr@{}}
+\toprule
+Robot & Mode & Layers & Strokes & Samples & Time (s) & RMS (mm) & Peak (mm)\\
+\midrule
+UR5 & C & 13 & 13 & 8,825 & 99.8 & 0.729 & 1.893\\
+UR5 & C + I & 13 & 114 & 16,864 & 443.6 & 0.624 & 2.403\\
+UR5, 10~mm & C + I & 10 & 70 & 9,457 & 264.9 & 0.548 & 1.981\\
+B1 + Z1 & C & 13 & 13 & 18,790 & 251.3 & 0.198 & 1.230\\
+B1 + Z1 & C + I & 13 & 114 & 40,949 & 586.1 & 0.218 & 1.231\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+\noindent{\small Time is elapsed simulation time. The mobile run includes walking and settling. The fixed run spans its recorded joint motion. The 10~mm row uses the reduced clip.}\par
+\medskip
+\fig{tracking.pdf}{2.45in}{Nominal UR5, contours + infill, original scale. The planar view shows the first layer. The error plot includes the out-of-plane component on each layer.}
+\medskip
+\noindent The combined job took 4.45 times as long on the UR5. The lower overall RMS conceals a contour RMS of 0.800~mm. The interior strokes averaged 0.448~mm RMS and contributed more samples. The peak occurred on layer~2, stroke~9. Minimum gripper clearance over the world floor was 75.49~mm. All five runs completed their planned strokes.
+\clearpage
+
+\mainsec{Laboratory run on 26 November 2026}
+\noindent\begin{minipage}[c]{.52\linewidth}
+\centering\photo{ur5.jpg}{2.53in}
+\end{minipage}\hfill\begin{minipage}[c]{.455\linewidth}
+\centering\photo{route.jpg}{1.60in}\par\smallskip
+\photo{complete.jpg}{.39in}\par\smallskip
+\photo{targets.jpg}{.27in}
+\end{minipage}
+\captionof{figure}{Crops from the lab recording. Left, the gripper carries a red pointer over the table at 02:29. Right, the operator preview at 00:00 and two completion indicators at 02:32. The target counter includes the return motion.}
+\begin{multicols}{2}
+\sub{What we demonstrated}
+We ran the rail clip on the physical UR5 and showed the professor the files that generate and execute the job. The opening frame identifies the STL, 1.0~mm layers, 0.1~mm contour tolerance, 13 layers and 13 contours. The preview shows the boundary of the clip. The camera then follows the gripper. The final screen reads \textit{LIVE}, \textit{Trace complete} and \textit{1,494 / 1,494 joint targets}.
+
+The professor pointed out that we had left the interior empty. The controller had finished the entire job we sent it. The missing strokes had to be added where the job was generated, in the slicer.
+
+The 155.59~s recording includes the preview and final status, so its length is an unsuitable estimate of motion time. The demonstration predates the telemetry recorder. We kept no history of the TCP coordinates and took no independent measurements of the pointer's tip.
+
+\sub{What we could reconstruct}
+The lab screen has controls for layer height and contour tolerance absent from the archived interface. Rebuilding them with the displayed values reproduces the target count, 2,313 checked configurations and a predicted clearance of 131.1~mm. The exact program revision used that day remains unknown.
+
+The retained CB3 pendant program requests joint targets on a data channel and exchanges progress and faults on a control channel. Each row supplies six angles and the expected TCP coordinates. The script checks FK, executes \texttt{movej} with zero blend radius, and compares the reported TCP with the endpoint. A deviation above 5~mm raises fault~32. This is a waypoint check in the available program.
+
+\sub{What the new recorder can measure}
+Future runs save the route, settings, host receipt times, reported joints and TCP, completed-row count and fault state. The recorder estimates geometric error when two consecutive running reports identify the same active segment and arrive within 0.5~s. Unassigned errors remain blank. Even a valid sample represents the controller's TCP. A pointer extending beyond the configured tool would need its own calibration.
+
+We tested the recorder in the CB3 simulator, URSim, with a square and a 25~mm infill pitch. It completed 52 targets. Of 146 reports, 64 qualified as process samples. Their RMS distance to the active segment was 0.236~mm, with a peak of 0.404~mm. These values describe the simulated square only.
+\end{multicols}
+\vfill
+\noindent\textbf{Physical evidence}\quad The November video covers the original clip in contour mode. Infill and per-run recording were added after the demonstration.
+\clearpage
+
+\mainsec{Discussion and conclusion}
+\begin{multicols}{2}
+\sub{Limits of the demonstration}
+The original rail clip was 12.104~mm high. Reducing it to 10~mm gives a separate simulation case within the prescribed work volume. The course brief names a Mickey Mouse evaluation mesh and a separate academic three-axis PID exercise. We used the rail clip in the lab and omitted the three-axis study. A physical infill run would require review of the revised trajectory and renewed lab authorization.
+
+\sub{Why simulate a path the UR5 can execute?}
+If I can send a MoveJ, MoveL or MoveC command to the UR5 and let its controller handle the movement, why would I go through the trouble of simulating the robot first?
+
+Consider the clip. The UR5 finished every joint target we sent it. It could have repeated that program any number of times and the interior would still have been empty. That was a decision we made when generating the path. The same goes for how close we get to a singularity and how much of a small corner we are willing to round off to keep the tool moving.
+
+I wanted a smoother motion between short segments. A joint move can curve between two tool positions. A linear move follows the line, but I still have to decide what happens at the corner. Both MoveJ and MoveL allow blending [7], and the script we retained uses a zero blend radius. To choose a radius, I would want to see how much of the lip of the clip is lost in the turn. I would also want a record of the actual motion, with enough samples to see that turn. A controller can stop an infeasible move. We still have to decide how to change the path.
+
+Now think of the Z1 on the B1. Each time the body tilts, the arm starts from a slightly different pose. Extending the arm also changes the load on the feet. How do we decide when to lift a foot, or how much to correct the arm while the robot holds its stance? That is where understanding the kinematics and dynamics of our own system becomes necessary. We can change a gain or the time allowed for a weight shift and see what happens at the tool.
+
+I would be interested in trying a neural network for IK or balance. I would start by asking the same question of it that I ask of the controller we wrote. Can it keep the tip on the part while the four feet stay planted?
+\end{multicols}
+\vfill
+{\centering\large\scshape\color{ink}References\par}\smallskip
+{\small\raggedright
+\begin{list}{}{\setlength{\leftmargin}{1.55em}\setlength{\labelwidth}{1.35em}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}}
+\item[{[1]}] CE\_FABLAB\_FREE\_WORK\_EXCHANGE, \textit{Clip double inverse rail alu 20x20mm}, Cults3D design 81169.\newline
+\url{https://cults3d.com/es/modelo-3d/herramientas/clip-double-inverse-rail-alu-20x20mm}
+\item[{[2]}] Universal Robots, \textit{DH parameters for calculations of kinematics and dynamics}, UR5.\newline
+\resizebox{.98\linewidth}{!}{\url{https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/}}
+\item[{[3]}] ROS 2 Control, \textit{Joint trajectory controller}, Jazzy documentation.\newline
+\url{https://control.ros.org/jazzy/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html}
+\item[{[4]}] T. Portela, G. B. Margolis, Y. Ji and P. Agrawal, \textit{Learning Force Control for Legged Manipulation}, 2024.\newline
+\url{https://arxiv.org/abs/2405.01402}
+\item[{[5]}] S. Fahmi, C. Mastalli, M. Focchi and C. Semini, \textit{Passive Whole-Body Control for Quadruped Robots: Experimental Validation Over Challenging Terrain}, 2019.\newline
+\url{https://arxiv.org/abs/1811.00884}
+\item[{[6]}] Y. Liu, J. Liu, H. Liang and D. Kanoulas, \textit{A Framework for Deploying Learning-based Quadruped Loco-Manipulation}, 2025.\newline
+\url{https://arxiv.org/abs/2512.18938}
+\item[{[7]}] Universal Robots, \textit{Protective Stop CB3 Service Note}, sections on singularities and blend radius.\newline
+\url{https://www.universal-robots.com/articles/ur/robot-care-maintenance/protective-stop-cb3-service-note/}
+\end{list}}
+\clearpage
+
+\appendtitle{A}{Independent UR5 forward kinematics and joint tracking}
+\noindent We checked the last commanded row of five strokes spread through the original clip's combined job. Using the six reference angles, we independently multiplied the standard Denavit--Hartenberg (DH) transforms $R_z(q_i)T_z(d_i)T_x(a_i)R_x(\alpha_i)$ [2]. The nominal link constants in millimetres are
+\begin{align*}
+a&=(0,\,-425,\,-392.25,\,0,\,0,\,0),\\
+d&=(89.159,\,0,\,0,\,109.15,\,94.65,\,82.3),\qquad
+\alpha=\tfrac{\pi}{2}(1,\,0,\,0,\,1,\,-1,\,0).
+\end{align*}
+\noindent The conversion to workpiece coordinates accounts for the $\pi$ rotation about world $z$ between the UR Base and world axes, the 174~mm axial tool offset and the workpiece translation. The final column compares the resulting TCP with the requested stroke endpoint. We used the full-precision angles for the calculation.
+\medskip
+\captionof{table}{Reference angles in radians, workpiece position in millimetres and endpoint residual in micrometres}
+\noindent{\small\setlength{\tabcolsep}{1pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+Layer / stroke & $q_1$ & $q_2$ & $q_3$ & $q_4$ & $q_5$ & $q_6$ & $x$ & $y$ & $z$ & $\|\Delta p\|$\\
+\midrule
+1 / 1 & $ 5.7099$ & $ -1.5501$ & $ 2.0334$ & $ -2.0541$ & $ 4.7124$ & $ 4.1391$ & $ -22.090$ & $ -2.780$ & $ 0.500$ & 1.140\\
+4 / 29 & $ 5.7111$ & $ -1.5484$ & $ 2.0230$ & $ -2.0454$ & $ 4.7124$ & $ 4.1403$ & $ -19.989$ & $ -3.508$ & $ 3.500$ & 3.433\\
+6 / 57 & $ 5.7601$ & $ -1.4585$ & $ 1.9201$ & $ -2.0323$ & $ 4.7124$ & $ 4.1894$ & $ 22.022$ & $ -1.939$ & $ 5.500$ & 1.754\\
+10 / 85 & $ 5.7116$ & $ -1.5556$ & $ 2.0132$ & $ -2.0284$ & $ 4.7124$ & $ 4.1408$ & $ -19.963$ & $ -3.242$ & $ 9.500$ & 3.946\\
+13 / 114 & $ 5.7269$ & $ -1.5628$ & $ 2.0133$ & $ -2.0213$ & $ 4.7124$ & $ 4.1561$ & $ -19.215$ & $ 4.450$ & $ 12.052$ & 0.298\\
+\bottomrule
+\end{tabular*}}\par\medskip
+\noindent The worst orientation residual at these points was 0.00006~mrad. The DH and URDF positions agreed within 1~$\mu$m. This calculation checks the commanded kinematics. Tracking also depends on how closely the simulated joints follow those commands.
+\medskip
+\fig{joints.pdf}{3.27in}{First perimeter of the simulated UR5 infill job. The angular changes are relative to the initial reference at each joint. The two lines can overlap where tracking is close.}
+\medskip
+\noindent\textbf{Measured joint errors over the full process.} Across 7,359 paired controller reports, the RMS angular errors for joints 1 through 6 were (0.787, 0.867, 0.928, 0.283, 0.00008, 0.787)~mrad. The peak absolute errors were (1.589, 1.811, 1.938, 1.815, 0.005, 1.589)~mrad.
+\clearpage
+
+\appendtitle{B}{Offline reconstruction of the Ethernet route}
+\noindent The nominal cell is expressed in the controller's Base frame. The XY search starts near the center of the clear area. The first process plane is at $z=158.593$~mm, inherited from a taught picture point. Subsequent levels add the offset from the first slice plane. The nominal tabletop is at $z=25.937$~mm. These placements came from earlier pallet coordinates and an allowance. The table and pointer were not surveyed for this study.
+
+\medskip
+\fig{cell.pdf}{3.18in}{Air-trace plan in the nominal cell, including approach from ready and return. Shading encloses the projected gripper corners along the sampled path. The small cluster of colored lines covers all 13 layers. The tool model ends at the configured TCP.}
+\medskip
+\captionof{table}{Two reconstructed route checks on the same nominal UR5 cell}
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Quantity & Contours only & Contours + infill\\
+\midrule
+Perimeter loops / interior strokes & 13 / 0 & 13 / 101\\
+XY simplification tolerance (mm) & 0.10 & 0.00\\
+Joint targets / checked configurations & 1,494 / 2,313 & 6,324 / 10,531\\
+Minimum clearance above modeled table (mm) & 131.07 & 131.07\\
+Minimum distance to joint limit (deg) & 84.80 & 84.80\\
+Minimum normalized Jacobian ratio & 0.1431 & 0.1390\\
+\bottomrule
+\end{tabularx}}\par
+\medskip
+\begin{multicols}{2}
+\aside{Why the counts differ}
+The route preview places the piece near $(432.2,-450.9)$~mm. The infill route retains the full perimeter to preserve boundaries used to clip rows. Extra targets are therefore due both to the denser outline and to the added interior strokes. The configuration count includes intermediate collision checks.
+\aside{Independent check of the table footprint}
+Replaying the infill joint rows with nominal DH parameters [2] and increments of at most 0.007~rad placed every sampled corner of the $100\times85\times174$~mm gripper box over the table. The nearest horizontal edge margin was 57.82~mm. The maximum FK residual at a requested endpoint was 0.01481~mm. These are model checks. The shaded envelope excludes any protruding pointer.
+\end{multicols}
+\clearpage
+
+\appendtitle{C}{Software, models and reproduction}
+\noindent The original project code is released under the MIT license. Third-party models and meshes retain their own terms. The slicer was adapted from the supplied Robotics ROS handoff. The Air Print application runs independently of the Vision Sorter. Only cell assumptions and elements of the operator layout carry over from that earlier work.
+
+\medskip\noindent\textbf{Source and setup}\quad\repo\par
+\noindent\textbf{Prior cell and interface}\quad\url{https://github.com/josearamirezga/UR5-Vision-Sorter}
+\par\noindent\textbf{Versions, licenses and asset notices}\par
+\noindent\url{https://github.com/josearamirezga/UR5-Air-Print/blob/main/THIRD_PARTY_NOTICES.md}
+\medskip
+
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}p{1.40in}Y@{}}
+\toprule
+Component & Role and source\\
+\midrule
+Ubuntu 24.04 and VirtualBox & Linux guest and virtual machine host for ROS~2 Jazzy. \newline
+\url{https://ubuntu.com/}\quad\url{https://www.virtualbox.org/}\\
+ROS~2 and colcon & \texttt{rclpy}, actions, TF2, robot state publisher, ROS messages, launch, package discovery and build. \url{https://docs.ros.org/en/jazzy/}\quad\url{https://colcon.readthedocs.io/}\\
+RViz and ros2\_control & Robot and marker displays, controller management and joint trajectory execution [3]. \url{https://github.com/ros2/rviz/tree/jazzy}\\
+Gazebo Harmonic & Simulated UR5 with Gazebo Sim 8.15.0 and \texttt{gz\_ros2\_control}. \newline
+\url{https://gazebosim.org/docs/harmonic/}\\
+UR packages & Nominal UR5 description 3.6.1, Gazebo integration 2.6.0, MoveIt configuration 3.10.0. \url{https://github.com/UniversalRobots/Universal_Robots_ROS2_Description}\newline
+\url{https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation}\newline
+\url{https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver}\\
+MoveIt~2 and C++ & MoveIt core 2.12.4, planning scene, URDF/SRDF, OMPL, Eigen and JSON for Modern C++. \url{https://moveit.picknik.ai/}\quad\url{https://ompl.kavrakilab.org/}\newline
+\url{https://eigen.tuxfamily.org/}\quad\url{https://json.nlohmann.me/}\\
+MuJoCo 3.3.7 & Free-base rigid-body dynamics, contact and Jacobians. \url{https://mujoco.org/}\\
+Unitree B1 + Z1 & Robot model from [4], revision \texttt{c760e1d74ad165d3c069d4f57ab5d066f6a41eb6}. \url{https://github.com/Improbable-AI/learning-compliance}\\
+Python and Tk & Python 3.12.3 in Ubuntu, Tkinter/\texttt{ttk}, sockets, NumPy 1.26.4, SciPy 1.11.4 and PyYAML 6.0.1. \url{https://docs.python.org/3/library/tkinter.html}\newline
+\url{https://numpy.org/}\quad\url{https://scipy.org/}\quad\url{https://pyyaml.org/}\\
+Evidence preparation & Matplotlib, ReportLab, Pillow, FFmpeg, LaTeX, Tectonic, pypdf and Poppler for figures, video and documents. \url{https://matplotlib.org/}\quad\url{https://www.reportlab.com/}\newline
+\url{https://pillow.readthedocs.io/}\quad\url{https://ffmpeg.org/}\quad\url{https://pypdf.readthedocs.io/}\newline
+\url{https://tectonic-typesetting.github.io/}\quad\url{https://poppler.freedesktop.org/}\\
+\bottomrule
+\end{tabularx}}\par
+\medskip
+\aside{Reproduce a simulation in Ubuntu}
+\noindent In each terminal enter the workspace and run \texttt{source tools/activate.bash}. Launch one simulator, then submit the job in the second terminal. Use \texttt{mobile} for B1 + Z1 or \texttt{fixed} for UR5. The file path is local to Ubuntu.
+\begin{verbatim}
+ros2 launch airprint fixed.launch.py ui:=false
+ros2 run airprint submit fixed "/absolute/path/to/clip.stl" \
+    --units mm --pattern infill --layer-mm 1 --spacing-mm 1
+\end{verbatim}
+\noindent To repeat the binary mesh audit, run \texttt{python3 tools/check\_mesh.py clip.stl --compare-paths}. This compares the original 1~mm infill plan with an independently reloaded, retriangulated copy.
+\clearpage
+
+\appendtitle{D}{Evidence, responsibilities and AI use}
+\noindent\textbf{Code, instructions and results}\par
+\noindent\repo\par\medskip
+
+
+\noindent\textbf{Original rail-clip design}\par
+\noindent\url{https://cults3d.com/es/modelo-3d/herramientas/clip-double-inverse-rail-alu-20x20mm}\par\medskip
+\noindent The identifiers below are SHA-256 hashes of the original input files. They distinguish the native mesh from the 10~mm simulation derivative and the original video from cropped stills.\par\smallskip
+{\small\noindent\textbf{STL}\quad\texttt{4e6ab949805e761b0b4771a7422c5e7485e85644378a279c3a8f3291c9646490}\par
+\noindent\textbf{MP4}\quad\texttt{1d1a8e604f37d721d66a193af36509eb2bc1100a26b56d7bb10dba32a18d6a65}\par}
+\medskip
+\aside{Project responsibilities}
+\entry{Public release}{José Abel Ramírez García maintains this edition and documents the implementation, tests and evidence. The project used the external models, software and research cited in this report.}
+\aside{AI activity log}
+\noindent OpenAI ChatGPT and Codex assisted with research, programming, debugging and editing. The report preparation used Codex with GPT-6. The earlier sessions' exact model versions were not recorded. José Abel Ramírez García takes responsibility for the use and verification of the material described below.\par\medskip
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}p{.89in}YY@{}}
+\toprule
+Period & Request and output used & Verification and correction\\
+\midrule
+November 2026 & Compare quadrupeds, find a compatible arm model, and simulate walking to a station before tracing. Produced the model adaptation and feedback controller. & Compared the assets with [4], tested stance and ten starts, and checked docking, slip and load. Distinguished the custom crawl from the learning method in [4].\\
+November 2026 & Adapt the STL handoff and plan single-arm motion. Produced slicing, ROS action and Ethernet code. & Compared the square with the archived points. Six planes on the printer-test mesh coincided with faces. Small recorded shifts recovered the closed loops.\\
+December 2026 & Add infill, separate the desktop applications and record per-run measurements. Produced the hatch generator, operator controls and recorders. & Checked interior samples, inspected layers, compared route counts and recomputed statistics from logs. Rehearsal data and physical evidence have separate labels.\\
+December 2026 & Organize the technical report, diagrams and conclusion using the supplied draft and video. & Compared screen text with the reconstruction, reviewed the retained script and UR documentation [7], and corrected the claims about blending and singularities.\\
+\bottomrule
+\end{tabularx}}\par
+\medskip
+\aside{Course requirements and the available record}
+\noindent The course brief is \textit{Proyecto final de Robótica Aplicada}, Fall 2026. The lab video supports contour execution. The account of the presentation comes from the participants. The record does not include the signed authorization or establish physical infill, use of the originally named evaluation mesh, or the separate three-axis PID exercise. These limits apply regardless of the later simulation results.
+
+\clearpage
+\appendtitle{E}{Operator controls and per-run records}
+\fig{windows-operator.png}{4.15in}{Standalone Air Print operator connected to a loopback peer. Layer 1 is selected. The preview labels the travel lines separately from the green contour and blue hatch. The screen shows predictions for the redesigned route.}
+\medskip
+\begin{multicols}{2}
+\aside{Hardware application}
+The operator displays one layer at a time. Changing the file, units, layer height, hatch spacing or contour tolerance invalidates the checked route. The connection settings belong to Air Print. Vision Sorter can be installed and run independently.
+
+Use \textit{Open records} to find the job under the current Windows user's local application data, in \texttt{UR5 Air Print/runs}. Each job has its own folder. The plan and joint targets go into \texttt{plan.json} and \texttt{planned.csv}. Received reports go into \texttt{samples.csv}. The summary distinguishes physical, loopback and URSim runs.
+
+The pendant reports roughly every 250~ms. Short moves can finish between reports. Check the number of valid samples and missing segments before interpreting the sampled RMS or peak error.
+\columnbreak
+\aside{ROS simulations}
+The ROS action returns the path to the run summary. Under \texttt{\textasciitilde/ros\_print\_runs}, the records include the route, simulated TCP samples, active layer and stroke, and the worst errors with their locations. UR5 runs also preserve the timed joint commands and paired reference and actual joint positions. Simulation sampling is independent of the RViz refresh rate.
+
+\aside{Checks with simulated devices}
+A synthetic peer on the same computer accepted the complete 1,494- and 6,324-target clip jobs in order. A 92-target square exercised pause, resume, stop, disconnect and recording. Earlier ROS tests covered cancellation, loss of a foot contact, and loss and restoration of the simulated UR5 controller. The loopback checks evaluate communication and recording. They cannot establish physical accuracy.
+\end{multicols}
+
+\clearpage
+\appendtitle{F}{Mobile tracking and balance}
+\fig{tracking_b1.pdf}{2.42in}{B1 + Z1 on the original rail clip in contours + infill mode. Distances are measured to the active stroke, including motion normal to the layer.}
+\medskip
+\noindent The combined run began at $(-1.650,0.000)$~m with yaw $ 0.000$~rad and docked near $(0.10,0)$~m. The largest geometric error occurred on layer~2, stroke~10. The mobile acceptance test uses timed error limits of 2~mm RMS and 5~mm peak. On the combined job the geometric RMS was 0.218~mm and the timed RMS was 1.094~mm. The TCP stayed closer to the stroke than to the target moving along it.
+\medskip
+\captionof{table}{Mobile tracking and stance measurements during process execution}
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Quantity & Contours only & Contours + infill\\
+\midrule
+Timed RMS (mm) & 1.039 & 1.094\\
+Timed peak (mm) & 1.842 & 2.305\\
+Docking position error (mm) & 6.892 & 6.892\\
+Maximum horizontal foot slip (mm) & 0.171 & 0.175\\
+Maximum body tilt (deg) & 0.073 & 0.075\\
+Minimum support margin (mm) & 195.97 & 195.97\\
+Minimum nozzle height above the floor (mm) & 515.25 & 515.12\\
+Minimum load on a foot (N) & 125.66 & 125.10\\
+Peak motor effort over the run (\% of limit) & 39.8 & 39.8\\
+Unintended contacts & 0 & 0\\
+\bottomrule
+\end{tabularx}}\par\medskip
+\begin{multicols}{2}
+\aside{Controller parameters}
+Proportional gains by leg joint are $(680,740,780)$ and derivative gains are $(12,14,16)$. For the Z1 the respective values are $(450,530,450,210,160,100)$ and $(16,20,16,9,7,5)$. Gain units are N\,m/rad and N\,m\,s/rad. The motor limits come from the model. The wrench target uses the loaded mass, measured velocities and deviations from level attitude and commanded position.
+\columnbreak
+\aside{Reading the balance measurements}
+The support margin is the shortest signed distance of the projected center of mass to a footprint edge. Slip measures displacement from each foot's position immediately before the print phase. Tilt is the larger absolute roll or pitch. These tests apply to level-ground air tracing at the simulated payload and contact friction.
+\end{multicols}
+
+\end{document}

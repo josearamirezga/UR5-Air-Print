@@ -1,0 +1,11 @@
+{
+  "backend": "loopback",
+  "planner": "MoveIt",
+  "square_targets": 92,
+  "pause_resume": true,
+  "stop": true,
+  "disconnect": true,
+  "recorder": true,
+  "verified_export_structure": true,
+  "clip_preview_targets": 6324
+}
