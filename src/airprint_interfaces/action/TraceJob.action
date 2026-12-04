@@ -1,0 +1,17 @@
+string stl
+string units
+string pattern "contours"
+float64 layer_mm 1.0
+float64 spacing_mm 1.0
+---
+bool passed
+string message
+string summary_path
+---
+string phase
+uint32 layer
+uint32 contour
+uint32 total_layers
+uint32 total_contours
+# In both modes contour is a stroke ID, and total_contours counts all strokes.
+string kind

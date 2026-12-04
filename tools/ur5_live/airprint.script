@@ -1,0 +1,200 @@
+# UR5 CB3 live air trace. All program motion uses joint interpolation.
+global ap_motion_enabled = True
+global ap_automatic_enabled = True
+global ap_pc = "192.168.10.1"
+global ap_build = 71125
+global ap_session = 0
+global ap_job = 0
+global ap_total = 0
+global ap_done = 0
+global ap_phase = 0
+global ap_error = 0
+global ap_pause = False
+global ap_slot = False
+global ap_active = False
+global ap_fetch = 1
+global ap_seq = 0
+global ap_kind = 0
+global ap_speed = 0.1
+global ap_q = [0,0,0,0,0,0]
+global ap_xyz = [0,0,0]
+global ap_box = [0,0,0,0,0,0]
+
+def ap_inside(p):
+  return p[0]>=ap_box[0] and p[0]<=ap_box[1] and p[1]>=ap_box[2] and p[1]<=ap_box[3] and p[2]>=ap_box[4] and p[2]<=ap_box[5]
+end
+
+thread ap_data():
+  while True:
+    local request = 0
+    if ap_active and not ap_slot and ap_fetch<=ap_total:
+      request = ap_fetch
+    end
+    local jid = ap_job
+    if not socket_send_line(to_str([ap_session,jid,request]),"ap_d"):
+      global ap_error = 21
+      return False
+    end
+    local v = socket_read_ascii_float(14,"ap_d",2.0)
+    if v[0]!=14 or v[1]!=ap_session:
+      global ap_error = 22
+      return False
+    end
+    if request>0 and ap_active and jid==ap_job:
+      if v[2]!=jid or v[3]!=request or v[4]<0 or v[4]>4 or v[14]<=0 or v[14]>0.901:
+        global ap_error = 23
+        return False
+      end
+      enter_critical
+      global ap_q = [v[5],v[6],v[7],v[8],v[9],v[10]]
+      global ap_xyz = [v[11],v[12],v[13]]
+      global ap_kind = v[4]
+      global ap_speed = v[14]
+      global ap_seq = request
+      global ap_fetch = request+1
+      global ap_slot = True
+      exit_critical
+    elif request==0:
+      sleep(0.032)
+    end
+    sync()
+  end
+end
+
+thread ap_motion():
+  while ap_done<ap_total:
+    if ap_pause:
+      global ap_phase = 3
+      sleep(0.016)
+    elif not ap_slot:
+      sync()
+    else:
+      global ap_phase = 1
+      enter_critical
+      local target = ap_q
+      local xyz = ap_xyz
+      local speed = ap_speed
+      local seq = ap_seq
+      local kind = ap_kind
+      global ap_slot = False
+      exit_critical
+      local current = get_actual_joint_positions()
+      local fk = get_forward_kin(target)
+      local i = 0
+      local bad = seq!=ap_done+1 or not ap_inside(fk)
+      if norm(sin(target[2]))<0.12 or norm(sin(target[4]))<0.12:
+        bad = True
+      end
+      while i<6:
+        if norm(target[i])>6.20 or (kind!=0 and norm(target[i]-current[i])>0.14):
+          bad = True
+        end
+        i = i+1
+      end
+      if norm([fk[0]-xyz[0],fk[1]-xyz[1],fk[2]-xyz[2]])>0.005 or bad:
+        global ap_error = 31
+        return False
+      end
+      movej(target,a=1.6,v=speed,r=0)
+      local reached=get_actual_tcp_pose()
+      if norm([reached[0]-xyz[0],reached[1]-xyz[1],reached[2]-xyz[2]])>0.005:
+        global ap_error=32
+        return False
+      end
+      global ap_done = seq
+    end
+  end
+  global ap_phase = 4
+  global ap_active = False
+  return True
+end
+
+def ap_main():
+  if not socket_open(ap_pc,50001,"ap_c"):
+    popup("Start Connect PC and check the Ethernet cable.",title="Air Print",blocking=True)
+    return False
+  end
+  socket_send_line("AIRPRINT C 71125","ap_c")
+  local challenge=socket_read_ascii_float(1,"ap_c",2.0)
+  if challenge[0]!=1:
+    return False
+  end
+  global ap_session=challenge[1]
+  if not socket_open(ap_pc,50000,"ap_d"):
+    socket_close("ap_c")
+    return False
+  end
+  socket_send_line(str_cat("AIRPRINT D 71125 ",ap_session),"ap_d")
+  local ack=socket_read_ascii_float(1,"ap_d",2.0)
+  if ack[0]!=1 or ack[1]!=ap_session:
+    socket_close("ap_c")
+    socket_close("ap_d")
+    return False
+  end
+  local feeder=run ap_data()
+  local worker=0
+  local connected=True
+  while connected:
+    local q=get_actual_joint_positions()
+    local t=get_actual_tcp_pose()
+    local report=[ap_session,ap_job,ap_done,ap_phase,ap_error,q[0],q[1],q[2],q[3],q[4],q[5],t[0],t[1],t[2],ap_build]
+    connected=socket_send_line(to_str(report),"ap_c")
+    local cmd=socket_read_ascii_float(16,"ap_c",2.0)
+    if cmd[0]!=16 or cmd[1]!=ap_session:
+      connected=False
+    end
+    if ap_active and not ap_inside(t):
+      global ap_error=33
+    end
+    if ap_error!=0 or not connected or (cmd[0]==16 and cmd[3]==4):
+      if ap_active:
+        kill worker
+        stopj(2.0)
+        global ap_active=False
+      end
+      global ap_slot=False
+      if ap_error!=0:
+        global ap_phase=8
+      else:
+        if connected:
+          global ap_job=cmd[2]
+        end
+        global ap_phase=5
+      end
+    elif cmd[3]==1 and not ap_active and cmd[2]!=ap_job:
+      global ap_job=cmd[2]
+      local ok=ap_motion_enabled and ap_automatic_enabled and cmd[4]>0 and cmd[4]<=200000
+      local i=0
+      while i<6:
+        if norm(q[i]-cmd[5+i])>0.025:
+          ok=False
+        end
+        i=i+1
+      end
+      global ap_box=[cmd[11],cmd[12],cmd[13],cmd[14],cmd[15],cmd[16]]
+      if ok and ap_inside(t):
+        global ap_done=0
+        global ap_total=cmd[4]
+        global ap_fetch=1
+        global ap_slot=False
+        global ap_pause=False
+        global ap_phase=1
+        global ap_active=True
+        worker=run ap_motion()
+      else:
+        global ap_error=30
+        global ap_phase=8
+      end
+    elif cmd[2]==ap_job and cmd[3]==2 and ap_active:
+      global ap_pause=True
+    elif cmd[2]==ap_job and cmd[3]==3 and ap_active:
+      global ap_pause=False
+      global ap_phase=1
+    end
+    sleep(0.25)
+  end
+  kill feeder
+  socket_close("ap_c")
+  socket_close("ap_d")
+  return False
+end

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<robot name="ur5" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find ur_simulation_gz)/urdf/ur_gz.urdf.xacro"/>
+  <link name="print_gripper">
+    <inertial><origin xyz="0 0 .065"/><mass value="0.45"/><inertia ixx=".0012" iyy=".0012" izz=".00045" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 .05"/><geometry><box size=".072 .060 .100"/></geometry></visual>
+    <collision><origin xyz="0 0 .05"/><geometry><box size=".072 .060 .100"/></geometry></collision>
+    <xacro:macro name="finger" params="x">
+      <visual><origin xyz="${x} 0 .137"/><geometry><box size=".016 .028 .074"/></geometry></visual>
+      <collision><origin xyz="${x} 0 .137"/><geometry><box size=".016 .028 .074"/></geometry></collision>
+    </xacro:macro>
+    <xacro:finger x=".026"/><xacro:finger x="-.026"/>
+  </link>
+  <joint name="tool_mount" type="fixed"><parent link="tool0"/><child link="print_gripper"/></joint>
+  <link name="print_tcp"/>
+  <joint name="tool_tcp" type="fixed"><parent link="print_gripper"/><child link="print_tcp"/><origin xyz="0 0 .174"/></joint>
+</robot>

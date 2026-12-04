@@ -1,0 +1,9 @@
+[Unit]
+Description=Local MoveIt validator for the Windows UR5 operator
+After=network.target
+[Service]
+ExecStart=/bin/bash %h/ros_print_ws/tools/ur5_live/start_planner.bash
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=default.target

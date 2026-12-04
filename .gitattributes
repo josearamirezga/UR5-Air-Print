@@ -1,0 +1,11 @@
+* text=auto
+*.csv -text
+*.script -text
+*.bash text eol=lf
+*.service text eol=lf
+*.cmd text eol=crlf
+*.stl -text
+*.dae -text
+*.pdf -text
+*.gz -text
+*.mp4 -text

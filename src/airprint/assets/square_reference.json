@@ -1,0 +1,48 @@
+{
+  "samples": 634,
+  "lowest_gripper_mm": 89.0,
+  "required_mm": 50.0,
+  "max_tool_tilt_deg": 0.0,
+  "linear_step_mm": 1,
+  "joint_step_deg": 0.5,
+  "collision_check": "RoboDK enabled; all returned sample error flags zero",
+  "source": "square.stl",
+  "source_units": "mm",
+  "original_size_mm": [
+    240.0,
+    240.0,
+    48.0
+  ],
+  "fit_limit_mm": [
+    140,
+    140,
+    80
+  ],
+  "scale": 0.5833333333333334,
+  "normalized_size_mm": [
+    140.0,
+    140.0,
+    28.0
+  ],
+  "slice_height_in_part_mm": 14.0,
+  "trace_z_mm": 89.0,
+  "raised_z_mm": 124.0,
+  "contours": 1,
+  "corners": [
+    4
+  ],
+  "rounding_mm": 2.0,
+  "speed_mm_s": 35,
+  "replay_completed": true,
+  "robot": "Nominal UR5",
+  "postprocessor": "Universal_Robots_MoveP",
+  "robodk_version": "6.2.2.27039",
+  "gripper": "Assumed two-finger geometry, 174 mm flange to lowest face",
+  "floor": "Base XY plane, Z=0 mm (assumed)",
+  "simulator_connection": "localhost",
+  "future_ethernet": {
+    "pc": "192.168.10.1/24",
+    "robot": "192.168.10.2/24",
+    "used": false
+  }
+}
