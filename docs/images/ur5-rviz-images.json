@@ -1,0 +1,38 @@
+{
+  "description": "Images from the archived fixed-arm infill simulation; no robot state or result is synthesized.",
+  "source_video": "videos/UR5-infill.mp4",
+  "source_video_sha256": "306685a465ace24ec6158c5f03082085f53e641daea6df0c37603fb446e02fc6",
+  "video_fps": 24,
+  "video_playback_speed": 4,
+  "crop_pixels": {
+    "x": 220,
+    "y": 150,
+    "width": 520,
+    "height": 440
+  },
+  "images": [
+    {
+      "file": "ur5-rviz-approach.png",
+      "source": "source_video",
+      "video_time_s": 6,
+      "displayed_status": "Approach; layer 1/13; stroke 1/114",
+      "crop": true,
+      "sha256": "d200b1deee595ceaa50d35861197e13bdcdd22a89215626020e8252479a8eec7"
+    },
+    {
+      "file": "ur5-rviz-complete.png",
+      "source": "docs/images/UR5-infill.png",
+      "displayed_status": "Trial complete; layer 13/13; 114/114 strokes",
+      "crop": true,
+      "sha256": "f7c6593644471ce918d55f74c41eea25829fe35446b6eb81b3a90aab952c1bbe"
+    },
+    {
+      "file": "ur5-rviz-recording.png",
+      "source": "docs/images/UR5-infill.png",
+      "crop": false,
+      "sha256": "71f726685881720028a5bdea9fefca483cd71d88bf0ff828c40c98f9435c5edc"
+    }
+  ],
+  "source_completion_image_sha256": "71f726685881720028a5bdea9fefca483cd71d88bf0ff828c40c98f9435c5edc",
+  "note": "The large robot pane is RViz. The right-hand measured-path and status overlay belongs to the recording layout."
+}

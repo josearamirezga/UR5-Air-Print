@@ -84,6 +84,12 @@ For a comparison across robots, use **geometric error**, the sampled 3D distance
 
 The complete rail-clip runs with infill finished **114/114 strokes** in each simulator. Geometric RMS / peak was **0.624 / 2.403 mm** on the UR5 and **0.218 / 1.231 mm** on the B1 + Z1. The mobile time-based RMS / peak was **1.094 / 2.305 mm**. A tool can cut a corner and still stay close to an edge. Use the first-layer overlays to inspect those turns. Each video plays at four times the original screen-capture rate. The on-screen RMS uses each simulator's original definition.
 
+| UR5 approaching the first layer in RViz | UR5 after completing the infill job |
+|---|---|
+| ![UR5 RViz approach view](docs/images/ur5-rviz-approach.png) | ![UR5 RViz completion view](docs/images/ur5-rviz-complete.png) |
+
+These views come from the saved UR5 simulation recording. The [full completion view](docs/images/ur5-rviz-recording.png) includes the measured-path and progress overlay; [image provenance](docs/images/ur5-rviz-images.json) records the source and crops. Appendix J of the report includes that view and the planned route.
+
 ![B1 and Z1 after completing the clip with infill](docs/images/B1-infill.png)
 
 | Physics run | Run summary | Independent checks | Plots |

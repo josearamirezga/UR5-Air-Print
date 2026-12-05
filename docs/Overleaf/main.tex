@@ -186,7 +186,12 @@ using translation and angle--axis errors in $e$. The largest increment is limite
 Feasibility checks include joint limits, collisions and a 50~mm minimum clearance above the modeled table. Since a small tool displacement near a singularity can require large joint motion, the solver screens elbow and wrist alignment and requires $\sigma_{\min}/\sigma_{\max}\geq0.02$ after normalizing the translational Jacobian rows by 0.5~m. This ratio depends on the normalization.
 \end{multicols}
 \vfill
-\fig{route_plot.pdf}{3.10in}{Simulated UR5 route for the original clip. The lifted connections place the next approach above its own stroke.}
+\noindent\begin{minipage}[c]{.49\linewidth}
+\centering\photo{ur5-rviz-approach.png}{2.39in}\par\small (a) Approach to the first layer
+\end{minipage}\hfill\begin{minipage}[c]{.49\linewidth}
+\centering\photo{ur5-rviz-complete.png}{2.39in}\par\small (b) Completed infill job
+\end{minipage}
+\captionof{figure}{RViz views from the recorded UR5 rail-clip infill simulation. The red gripper approaches the first layer and ends above the completed path. Gazebo supplies the simulated joint motion; RViz displays the robot and path markers. Appendix~J shows the full recording view and the planned route.}
 \clearpage
 
 \mainsec{Mobile extension on four legs}
@@ -652,5 +657,16 @@ For another ROS layer, \texttt{export\_ros\_layer.py} reads \texttt{route.csv} a
 \aparef{Universal Robots. (2021). \textit{UR5/CB3 user manual} (Software version 3.15). \url{https://www.universal-robots.com/download/manuals-cb-series/user/ur5/315/user-manual-ur5-cb-series-sw315-english-international-en/}}
 \aparef{Universal Robots. (2026). \textit{Universal Robots ROS 2 description} (Version 3.6.1) [Computer software]. GitHub. \url{https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/3.6.1}}
 \endgroup
+
+\clearpage
+\appendtitle{J}{UR5 simulation recording and planned route}
+\fig{ur5-rviz-recording.png}{3.65in}{Completion view from the saved UR5 infill simulation. The large robot pane is RViz; the recording's right-hand overlay shows the measured toolpath and job status. All 13 layers and 114 strokes are complete. The displayed 0.62~mm RMS is rounded; the run summary gives 0.624~mm.}
+\medskip
+\noindent The images in Section~III are rectangular crops of this recording layout. The approach view comes from 00:06 in the video; the completion view comes from the saved final image. The video plays at four times the capture rate, so its timestamps are not simulation elapsed times. The underlying run and its verification are described in Section~V.
+\medskip
+\fig{route_plot.pdf}{2.75in}{Planned UR5 route for the original clip, shown separately from the RViz images. Raised transfers connect the contour and infill strokes. The initial approach is shown at left; the center and right panels show the layered process and travel geometry.}
+\medskip
+\noindent\textbf{Recording and RViz configuration}\quad\texttt{videos/UR5-infill.mp4}, \texttt{videos/UR5.rviz}\par
+\noindent\textbf{Image sources and crops}\quad\texttt{docs/images/ur5-rviz-images.json}\par
 
 \end{document}
