@@ -467,17 +467,15 @@ ros2 run airprint submit fixed "/absolute/path/to/clip.stl" \
 \medskip
 \aside{Project responsibilities}
 \entry{Public release}{José Abel Ramírez García maintains this edition and documents the implementation, tests and evidence. The project used the external models, software and research cited in this report.}
-\aside{AI activity log}
-\noindent OpenAI ChatGPT and Codex assisted with research, programming, debugging and editing. The report preparation used Codex with GPT-6. The earlier sessions' exact model versions were not recorded. José Abel Ramírez García takes responsibility for the use and verification of the material described below.\par\medskip
+\aside{AI use and verification}
+\noindent GPT-6 through Codex was the main AI model used, with internet access to consult research papers and official documentation. AI supported research, software development and debugging, and the organization and revision of the report. Earlier sessions did not retain a complete model-version record. José Abel Ramírez García takes responsibility for the material used and its verification. The entries below summarize relevant requests.\par\medskip
 \noindent{\tabfont\begin{tabularx}{\linewidth}{@{}p{.89in}YY@{}}
 \toprule
-Period & Request and output used & Verification and correction\\
+Period & Request and material used & Verification\\
 \midrule
-November 2026 & Compare quadrupeds, find a compatible arm model, and simulate walking to a station before tracing. Produced the model adaptation and feedback controller. & Compared the assets with the published model (Portela et al., 2024), tested stance and ten starts, and checked docking, slip and load. Distinguished the custom crawl from the learning method of Portela et al. (2024).\\
-November 2026 & Adapt the STL handoff and plan single-arm motion. Produced slicing, ROS action and Ethernet code. & Compared the square with the archived points. Six planes on the printer-test mesh coincided with faces. Small recorded shifts recovered the closed loops.\\
-December 2026 & Add infill, separate the desktop applications and record per-run measurements. Produced the hatch generator, operator controls and recorders. & Checked interior samples, inspected layers, compared route counts and recomputed statistics from logs. Rehearsal data and physical evidence have separate labels.\\
-December 2026 & Organize the technical report, diagrams and conclusion using the supplied draft and video. & Compared screen text with the reconstruction, reviewed the retained script and UR documentation (Universal Robots, 2020), and corrected the claims about blending and singularities.\\
-4 December 2026 & Build a separate planar UR5 study from a ROS layer and document its relation to the full system. & Checked analytical derivatives, mass-matrix properties, IK/FK, integration refinement and independent CSV metrics. Compared PID with and without gravity compensation and with increased distal mass.\\
+November 2026 & Compare robotics approaches and assist with implementation; references and source code were used. & Checked against official documentation and simulation tests.\\
+December 2026 & Review program behavior and the planar study; code updates and figures were used. & Checked geometry, calculations and recorded simulation results.\\
+December 2026 & Organize and revise the report; edited text and diagrams were used. & Compared with sources and the available evidence; corrected wording about blending and physical accuracy.\\
 \bottomrule
 \end{tabularx}}\par
 \medskip
