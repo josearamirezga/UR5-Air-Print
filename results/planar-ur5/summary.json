@@ -1,0 +1,318 @@
+{
+  "matlab_version": "25.1.0.2973910 (R2025a) Update 1",
+  "parameters": {
+    "length_m": [
+      0.425,
+      0.39225,
+      0.174
+    ],
+    "shoulder_height_m": 0.089159,
+    "mass_kg": [
+      8.393,
+      2.33,
+      3.0759000000000003
+    ],
+    "com_m": [
+      0.2125,
+      0.196125,
+      0.087
+    ],
+    "inertia_kg_m2": [
+      0.12633213541666666,
+      0.029874495468749998,
+      0.0077604957000000007
+    ],
+    "gravity_m_s2": 9.81,
+    "viscous_Nm_s_rad": [
+      0.3,
+      0.2,
+      0.05
+    ],
+    "torque_limit_Nm": [
+      150,
+      150,
+      28
+    ],
+    "joint_limit_rad": [
+      6.2831853071795862,
+      3.1415926535897931,
+      6.2831853071795862
+    ],
+    "velocity_limit_rad_s": [
+      3.1415926535897931,
+      3.1415926535897931,
+      3.1415926535897931
+    ],
+    "Kp_Nm_rad": [
+      450,
+      300,
+      100
+    ],
+    "Ki_Nm_rad_s": [
+      120,
+      80,
+      25
+    ],
+    "Kd_Nm_s_rad": [
+      55,
+      35,
+      12
+    ],
+    "antiwindup_time_s": 0.1,
+    "controller_dt_s": 0.002,
+    "integrator_dt_s": 0.001,
+    "process_peak_speed_m_s": 0.035,
+    "transfer_peak_speed_m_s": 0.07,
+    "minimum_segment_time_s": 0.026,
+    "hold_s": 2.5,
+    "origin_xz_m": [
+      0.46,
+      0.35
+    ],
+    "lift_m": 0.035,
+    "tool_angle_rad": -1.5707963267948966,
+    "initial_error_rad": [
+      0.017453292519943295,
+      -0.017453292519943295,
+      0.0087266462599716477
+    ]
+  },
+  "source": {
+    "source": "ROS RunRecord route.csv",
+    "source_route_sha256": "f20f2ec17d26bed1a8b1725f3f9500f80dcba0387db0b752467fe0750c131c93",
+    "export_sha256": "d01ec6fb1e7d19739c12fbd645ae292991cd7fae9fe38184c5b4d933cf2e29d0",
+    "layer": 1,
+    "source_layer_height_m": 0.0005,
+    "strokes": 8,
+    "points": 512,
+    "kind_codes": {
+      "x1": "contour",
+      "x2": "infill"
+    },
+    "mapping": "x=0.46+x_part; z=0.35+y_part. Transfers and timing rebuilt in MATLAB.",
+    "note": "A vertical-plane reorientation of one slice, not the complete 3D UR5 trajectory."
+  },
+  "reference": {
+    "min_abs_sin_elbow": 0.92723263754289609,
+    "max_ik_residual_m": 3.2368285245694683E-16,
+    "strokes": 8,
+    "process_length_m": 0.43673626045601233,
+    "max_speed_rad_s": [
+      0.17306581099615792,
+      0.212347129119391,
+      0.1836156389940698
+    ],
+    "max_step_rad": [
+      0.00034610486289676778,
+      0.0004247262430796539,
+      0.00036723128372773139
+    ]
+  },
+  "validation": {
+    "min_mass_eigenvalue_kg_m2": 0.020519306296894527,
+    "max_mass_asymmetry": 0,
+    "max_gravity_gradient_error_Nm": 8.8049247892740823E-9,
+    "max_tcp_jacobian_error": 9.8064904518684038E-11,
+    "max_skew_identity_residual": 9.7256601247499811E-10,
+    "refinement_max_joint_difference_rad": 1.2687628725416289E-12,
+    "refinement_tcp_rms_difference_m": 9.016062636063582E-15
+  },
+  "nominal": {
+    "duration_s": 55.452,
+    "process_samples": 14336,
+    "joint_rms_rad": [
+      0.00069239760510429607,
+      0.00036914219365573287,
+      0.00026871906058236627
+    ],
+    "joint_peak_rad": [
+      0.0019908484645188018,
+      0.0013077246090276162,
+      0.00077445668759623665
+    ],
+    "full_run_joint_rms_rad": [
+      0.00094882078091536456,
+      0.00072946651317177592,
+      0.00036024021972153465
+    ],
+    "tcp_timed_rms_m": 0.00041788535374372832,
+    "tcp_timed_peak_m": 0.0011277235765433386,
+    "orientation_rms_rad": 0.00064593631762901462,
+    "orientation_peak_rad": 0.0020622826417016071,
+    "peak_torque_Nm": [
+      27.461724148997217,
+      21.4081212422107,
+      1.4645362569130056
+    ],
+    "peak_speed_rad_s": [
+      0.18183518615715533,
+      0.22387950151149788,
+      0.19133416373737189
+    ],
+    "saturated_samples_per_joint": [
+      0,
+      0,
+      0
+    ],
+    "peak_integral_Nm": [
+      0.24374452826005907,
+      0.15026299555692574,
+      0.0240168305087672
+    ],
+    "final_joint_error_rad": [
+      3.7707481499449358E-6,
+      -3.5226165766566453E-6,
+      4.8115941690962671E-6
+    ],
+    "visited_strokes": 8
+  },
+  "refined": {
+    "duration_s": 55.452,
+    "process_samples": 14336,
+    "joint_rms_rad": [
+      0.00069239760511219384,
+      0.00036914219366484808,
+      0.00026871906048507366
+    ],
+    "joint_peak_rad": [
+      0.0019908484645541069,
+      0.0013077246090467121,
+      0.00077445668729203554
+    ],
+    "full_run_joint_rms_rad": [
+      0.000948820780916873,
+      0.00072946651317181083,
+      0.00036024021966668578
+    ],
+    "tcp_timed_rms_m": 0.00041788535373471226,
+    "tcp_timed_peak_m": 0.0011277235765110797,
+    "orientation_rms_rad": 0.00064593631775912766,
+    "orientation_peak_rad": 0.0020622826416700768,
+    "peak_torque_Nm": [
+      27.4617241489926,
+      21.4081212422107,
+      1.4645362572550842
+    ],
+    "peak_speed_rad_s": [
+      0.18183518615681868,
+      0.22387950151153843,
+      0.1913341637562706
+    ],
+    "saturated_samples_per_joint": [
+      0,
+      0,
+      0
+    ],
+    "peak_integral_Nm": [
+      0.24374452825691362,
+      0.15026299555565525,
+      0.024016830508530648
+    ],
+    "final_joint_error_rad": [
+      3.7707481488347128E-6,
+      -3.5226165757684669E-6,
+      4.8115941742032931E-6
+    ],
+    "visited_strokes": 8
+  },
+  "pid_only": {
+    "duration_s": 55.452,
+    "process_samples": 14336,
+    "joint_rms_rad": [
+      0.0055310114824389522,
+      0.0052390708561433161,
+      0.00033947263599053368
+    ],
+    "joint_peak_rad": [
+      0.017796492135850883,
+      0.021617865178664042,
+      0.00084390325512107012
+    ],
+    "full_run_joint_rms_rad": [
+      0.0095354220928755389,
+      0.0099640867248542656,
+      0.00050938720849136852
+    ],
+    "tcp_timed_rms_m": 0.0044783857148487675,
+    "tcp_timed_peak_m": 0.016199809153227662,
+    "orientation_rms_rad": 0.010582735877969032,
+    "orientation_peak_rad": 0.0394769459830302,
+    "peak_torque_Nm": [
+      27.498635747310349,
+      18.686659058573113,
+      1.1675930124872012
+    ],
+    "peak_speed_rad_s": [
+      0.35750695047529391,
+      0.224958518359332,
+      0.18366117103122195
+    ],
+    "saturated_samples_per_joint": [
+      0,
+      0,
+      0
+    ],
+    "peak_integral_Nm": [
+      24.206475163913442,
+      16.308198918596656,
+      0.10675271460785142
+    ],
+    "final_joint_error_rad": [
+      0.00035064052877120666,
+      -0.00019858060351896079,
+      4.2331433278697261E-6
+    ],
+    "visited_strokes": 8
+  },
+  "heavier_distal": {
+    "duration_s": 55.452,
+    "process_samples": 14336,
+    "joint_rms_rad": [
+      0.0010053721372475638,
+      0.00083519890666085793,
+      0.00032078401692562167
+    ],
+    "joint_peak_rad": [
+      0.0031572387487655007,
+      0.0041577308836782123,
+      0.00092038156136875493
+    ],
+    "full_run_joint_rms_rad": [
+      0.0015312863107078737,
+      0.0016338150579431031,
+      0.00038768961070907232
+    ],
+    "tcp_timed_rms_m": 0.00074236775677858377,
+    "tcp_timed_peak_m": 0.0029888992705044792,
+    "orientation_rms_rad": 0.0015861814877524416,
+    "orientation_peak_rad": 0.0074729094418748421,
+    "peak_torque_Nm": [
+      30.402724405744646,
+      21.4081212422107,
+      1.2343064409910491
+    ],
+    "peak_speed_rad_s": [
+      0.18289596605384698,
+      0.22539897979751924,
+      0.18357702053386543
+    ],
+    "saturated_samples_per_joint": [
+      0,
+      0,
+      0
+    ],
+    "peak_integral_Nm": [
+      2.92279211673542,
+      2.3949096003042567,
+      0.024421114291757549
+    ],
+    "final_joint_error_rad": [
+      1.5579910140894881E-5,
+      -3.1176499908136535E-5,
+      4.8901726792394129E-6
+    ],
+    "visited_strokes": 8
+  },
+  "passed": true,
+  "note": "A separate educational 3R plant. Timed errors, not the ROS geometric path metric. No physical robot commands."
+}

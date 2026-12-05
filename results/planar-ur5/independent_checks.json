@@ -1,0 +1,41 @@
+{
+  "nominal": {
+    "csv_sha256": "bc8b19f0cbe151826597123ac283b458c48d269124ae653ac0c5913719003e2b",
+    "samples": 27727,
+    "process_samples": 14336,
+    "fk_max_difference_m": 4.369542206762318e-15,
+    "joint_rms_rad": [
+      0.0006923976051043171,
+      0.00036914219365571954,
+      0.0002687190605823598
+    ],
+    "tcp_timed_rms_m": 0.00041788535374372306,
+    "passed": true
+  },
+  "pid_only": {
+    "csv_sha256": "343f6f71d3ce39287ecadb1dbec1ae365448cc1826414a773e4bfd57661f23ad",
+    "samples": 27727,
+    "process_samples": 14336,
+    "fk_max_difference_m": 3.900028759995577e-15,
+    "joint_rms_rad": [
+      0.005531011482439007,
+      0.005239070856143338,
+      0.000339472635990502
+    ],
+    "tcp_timed_rms_m": 0.00447838571484877,
+    "passed": true
+  },
+  "heavier_distal": {
+    "csv_sha256": "af7a0c28bb9b49894b068d5a49b55cff446ee06c617792429a6f94b041f855f0",
+    "samples": 27727,
+    "process_samples": 14336,
+    "fk_max_difference_m": 4.482675837907384e-15,
+    "joint_rms_rad": [
+      0.0010053721372475304,
+      0.0008351989066608634,
+      0.00032078401692556876
+    ],
+    "tcp_timed_rms_m": 0.0007423677567785873,
+    "passed": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "ROS RunRecord route.csv",
+  "source_route_sha256": "f20f2ec17d26bed1a8b1725f3f9500f80dcba0387db0b752467fe0750c131c93",
+  "export_sha256": "d01ec6fb1e7d19739c12fbd645ae292991cd7fae9fe38184c5b4d933cf2e29d0",
+  "layer": 1,
+  "source_layer_height_m": 0.0005,
+  "strokes": 8,
+  "points": 512,
+  "kind_codes": {
+    "1": "contour",
+    "2": "infill"
+  },
+  "mapping": "x=0.46+x_part; z=0.35+y_part. Transfers and timing rebuilt in MATLAB.",
+  "note": "A vertical-plane reorientation of one slice, not the complete 3D UR5 trajectory."
+}

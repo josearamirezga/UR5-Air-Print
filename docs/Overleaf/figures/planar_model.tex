@@ -1,0 +1,31 @@
+% Original diagram for the independently implemented 3R reduction.
+\begin{tikzpicture}[x=7cm,y=7cm,>=Stealth,font=\small]
+  \coordinate (S) at (0,0.089159);
+  \coordinate (E) at (0.0723,0.5080);
+  \coordinate (W) at (0.460,0.448);
+  \coordinate (T) at (0.460,0.274);
+  \draw[->] (-.04,0)--(.62,0) node[right] {$x$};
+  \draw[->] (0,-.025)--(0,.60) node[above] {$z$};
+  \draw[fill=black!8] (-.027,0) rectangle (.027,.064);
+  \draw[line width=2pt] (0,.064)--(S);
+  \draw[line width=1.8pt] (S)--(E)--(W);
+  \draw[line width=1.8pt,color=trace] (W)--(T);
+  \foreach \p in {S,E,W} {\filldraw[fill=white,line width=.7pt] (\p) circle[radius=.009];}
+  \fill (T) circle[radius=.006];
+  \node[left=7pt] at (S) {$\theta_1$ (shoulder)};
+  \node[above right=6pt] at (E) {$\theta_2$ (elbow)};
+  \node[right=7pt] at (W) {$\theta_3$ (wrist)};
+  \node[right=6pt] at (T) {TCP};
+  \node[left=4pt] at (.040,.29) {$L_1$};
+  \node[above=3pt] at (.267,.478) {$L_2$};
+  \node[left=5pt] at (.46,.355) {$L_3$};
+  \draw[dashed,gray] (S)--(W);
+  \node[below=3pt] at (.26,.29) {$d$};
+  \draw[<->,gray] (-.10,0)--(-.10,.089159);
+  \node[left] at (-.10,.045) {$h$};
+  \node[align=left,anchor=west] at (.70,.40) {$\theta_i$: relative planar angles\\
+       $\phi=\theta_1+\theta_2+\theta_3$\\[5pt]
+       $\phi_d=-\pi/2$ (tool down)\\
+       $h=0.089159$ m};
+  \node[align=left,anchor=west] at (.70,.13) {Rigid links; all axes normal\\to the $x$--$z$ plane.\\No out-of-plane motion.};
+\end{tikzpicture}

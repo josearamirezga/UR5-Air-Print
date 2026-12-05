@@ -39,6 +39,10 @@ The following publications informed model selection and controller design. The c
 
 ## Report and verification tools
 
+The separate planar UR5 study uses base **MATLAB R2025a, Update 1** (25.1.0.2973910), proprietary software from The MathWorks, Inc. MATLAB itself is not included. The original `.m` study source is MIT licensed. The planar lengths and masses use the official CB3 DH data; effort bounds use `ur_description` 3.6.1. Uniform-rod inertias, midpoint COM locations, viscous friction and PID gains are project assumptions. The input is one derived two-dimensional layer of the credited rail clip, not a new original STL design; the underlying design retains its own terms. Source dates and APA references appear in `studies/planar_ur5/README.md`. <https://www.mathworks.com/products/matlab.html> · <https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/3.6.1>
+
+The original planar schematic uses **PGF/TikZ** in LaTeX. PGF/TikZ is distributed under GPL/LPPL terms; the generated diagram is project material. <https://ctan.org/pkg/pgf>
+
 The host used NumPy 2.2.6 and Matplotlib 3.10.9 for recorded-run plots, and NumPy 2.3.5, Pillow 13.0.0 and ReportLab 4.4.9 for the mesh and section figures. Matplotlib has a PSF-derived license, Pillow retains the PIL license and ReportLab uses a BSD-style license. <https://matplotlib.org/stable/project/license.html> · <https://pillow.readthedocs.io/en/stable/about.html> · <https://www.reportlab.com/opensource/>
 
 LaTeX (LPPL), Tectonic (MIT with component-specific notices), Poppler (GPL), pypdf (BSD-3-Clause) and PDFium via pypdfium2 were used for document production and review. FFmpeg's LGPL/GPL terms depend on the build. <https://www.latex-project.org/lppl/> · <https://github.com/tectonic-typesetting/tectonic> · <https://poppler.freedesktop.org/> · <https://github.com/py-pdf/pypdf> · <https://github.com/pypdfium2-team/pypdfium2> · <https://ffmpeg.org/legal.html>

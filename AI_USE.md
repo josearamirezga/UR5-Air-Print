@@ -14,6 +14,8 @@ OpenAI ChatGPT and Codex supported research, software development, troubleshooti
 
 ## Corrections that affected the report
 
+On December 4, the author requested a separate planar UR5 study and an explicit connection to the ROS implementation. AI assisted with the three-body energy model, PID simulation, ROS-layer exporter, TikZ schematic and APA references. MATLAB executed the nominal, refined-step, uncompensated and heavier-distal-body cases. Checks covered analytical derivatives, mass-matrix properties, IK/FK consistency, integration refinement and independent CSV statistics. The study shares slicer geometry with ROS but uses its own placement, timing, dynamics and control law.
+
 The final prose revision used Write Like Me and HumanWriting with the author's local academic writing profile. Two candidate passes were compared with the preceding draft. Checks preserved the measurements, names, links and qualifications, and screened for phrase reuse from the style reference. The reference was used for writing style only. The report's layout was also compared with the supplied Overleaf laboratory template.
 
 - **Physical evidence.** The November video shows the contour job completing. The later infill option and recorder have separate simulation and protocol evidence. The recording contains no physical trajectory samples from which to calculate RMS or peak error.

@@ -94,6 +94,12 @@ The complete rail-clip runs with infill finished **114/114 strokes** in each sim
 | B1 + Z1 · contours + infill | [JSON](results/mobile-infill/summary.json) | [JSON](results/mobile-infill/checks/checks.json) | [Figures](results/mobile-infill/checks/) |
 | UR5 · 10 mm-high clip | [JSON](results/fixed-scaled/summary.json) | [JSON](results/fixed-scaled/checks/checks.json) | [Figures](results/fixed-scaled/checks/) |
 
+## Separate planar dynamics study
+
+The [MATLAB study](studies/planar_ur5/README.md) reduces the shoulder, elbow and wrist to three revolute joints in a vertical plane. It imports a recorded layer from the same ROS slicer, then independently builds IK references and simulates coupled dynamics with PID torque control. Base MATLAB R2025a is sufficient; the ROS VM is not required for this study.
+
+The nominal timed TCP RMS / peak was **0.418 / 1.128 mm**. Removing gravity compensation with the same gains gave **4.478 mm RMS**. Increasing distal mass and inertia by 20% with the nominal controller gave **0.742 mm RMS**. [Saved histories and checks](results/planar-ur5/) include all three runs and an integration-refinement check. These results explain the control model; they do not replace the full ROS collision checks or establish physical tracking accuracy. The report includes the equations, assumptions, PID gains, joint plots, editable TikZ diagram and APA references.
+
 ## Windows Ethernet operator
 
 The operator runs independently of the Vision Sorter. It needs a Windows copy of this workspace and Python 3.10+ with Tk. It uses a **local VM connection** for route checks and a **separate Ethernet connection** for pendant commands.

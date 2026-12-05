@@ -22,6 +22,8 @@
 \renewcommand{\sfdefault}{\rmdefault}
 \usepackage[margin=1in,headheight=16pt]{geometry}
 \usepackage{graphicx,amsmath,amssymb,multicol,fancyhdr,tabularx,booktabs,array,caption,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \DeclareMathSizes{10}{10}{7}{7}
 \DeclareMathSizes{9}{9}{7}{7}
 \usepackage{hyperref}
@@ -140,7 +142,7 @@ Laboratory UR5 & Offline joint route in the UR5 Base frame & Pendant program and
 \clearpage
 
 \mainsec{STL sections and interior strokes}
-\fig{clip_geometry.pdf}{2.78in}{Rail clip from design 81169 [1]. The stack separates the sections vertically for inspection. The final section samples only the raised tip.}
+\fig{clip_geometry.pdf}{2.78in}{Rail clip from design 81169 (CE\_FABLAB\_FREE\_WORK\_EXCHANGE, n.d.). The stack separates the sections vertically for inspection. The final section samples only the raised tip.}
 \begin{multicols}{2}
 \sub{Layer planes}
 The source file, \textit{clip double inverse rail alu 20x20mm.stl}, is named after the mating rail profile. Interpreted in millimetres, the part itself measures $44.185\times17.300\times12.104$. Before slicing, the program centers the mesh in $x,y$ and places its lowest point at $z=0$. For fitted height $H$ and layer pitch $d$, the plane in interval $i$, counting from zero, is
@@ -167,12 +169,12 @@ Let \({}^{A}T_{B}\) map coordinates from frame $B$ into $A$. Use $W$ for the sim
 {}^{B}T_F(q)\,{}^{F}T_T
   =({}^{W}T_B)^{-1}\,{}^{W}T_P\,{}^{P}T_T .
 \end{equation}
-The left side gives forward kinematics (FK). The program multiplies fixed link transforms and rotations about the six URDF joint axes in order [2]. It converts millimetres to metres and uses radians. Solving for $q$ given the right side is inverse kinematics (IK). World axes and controller Base axes are kept distinct.
+The left side gives forward kinematics (FK). The program multiplies fixed link transforms and rotations about the six URDF joint axes in order (Universal Robots, 2018). It converts millimetres to metres and uses radians. Solving for $q$ given the right side is inverse kinematics (IK). World axes and controller Base axes are kept distinct.
 
 \sub{Gazebo control loop}
 MoveIt~2 solves the first reachable tool pose from the current joint state and plans a collision-checked approach. Subsequent Cartesian requests start from the measured joints and use a maximum 3~mm step. Incomplete paths are rejected. The program checks gripper clearance, then retimes the trajectory for a nominal 35~mm/s tool speed while retaining longer intervals required by the planner.
 
-Once the trajectory is ready, the joint trajectory controller [3] interpolates the six time-stamped joint references. Gazebo advances the simulated arm, and FK converts the joint feedback into tool positions for comparison with the path. Appendix~A checks five poses across multiple layers and examines joint tracking.
+Once the trajectory is ready, the joint trajectory controller (ros2\_control, n.d.) interpolates the six time-stamped joint references. Gazebo advances the simulated arm, and FK converts the joint feedback into tool positions for comparison with the path. Appendix~A checks five poses across multiple layers and examines joint tracking.
 
 \sub{Offline planning for Ethernet}
 The hardware planner starts from the reported ready pose. At each target it seeds IK with the previous solution and iterates a damped Jacobian update
@@ -196,9 +198,9 @@ Feasibility checks include joint limits, collisions and a 50~mm minimum clearanc
 \captionof{figure}{RViz views from the rail-clip infill run. The arm folds over the trunk for travel and unfolds after docking. The free base remains subject to gravity and contact forces.}
 \begin{multicols}{2}
 \sub{Source of the model and gait}
-We used the combined Unitree model from Portela \textit{et al.} [4], which provides joint limits, masses, inertias and meshes for the B1 with a Z1 on its back. For this project, the gripper is replaced by a 120~g simulated nozzle and simple collision shapes are added. The walking gait is implemented in \texttt{walker.py} as a timed crawl with feedback. No learned policy or vision-language model is loaded.
+We used the combined Unitree model from Portela et al. (2024), which provides joint limits, masses, inertias and meshes for the B1 with a Z1 on its back. For this project, the gripper is replaced by a 120~g simulated nozzle and simple collision shapes are added. The walking gait is implemented in \texttt{walker.py} as a timed crawl with feedback. No learned policy or vision-language model is loaded.
 
-Fahmi \textit{et al.} [5] motivate distributing a body wrench over the supporting feet. Their whole-body optimization is more comprehensive than the least-squares allocation used here. Liu \textit{et al.} [6] identify the sensitivity of simulated locomotion to contact conditions. Here the floor is level, the contact friction coefficient is 0.85 and the MuJoCo integration step is 4~ms.
+Fahmi et al. (2019) motivate distributing a body wrench over the supporting feet. Their whole-body optimization is more comprehensive than the least-squares allocation used here. Liu et al. (2025) identify the sensitivity of simulated locomotion to contact conditions. Here the floor is level, the contact friction coefficient is 0.85 and the MuJoCo integration step is 4~ms.
 
 \sub{How it walks and stops}
 The launch accepts an explicit pose or a reproducible start 2--3~m from the station. The table top is centered at $(0.78,0,0.48)$~m and the workpiece origin is 35~mm above it. The robot approaches a dock from which the arm can reach the entire job. A cycle advances at most 0.13~m and turns at most 0.21~rad. The body shifts toward the three supporting feet before each lift. The swing order is front right, rear left, front left, rear right.
@@ -288,45 +290,70 @@ We tested the recorder in the CB3 simulator, URSim, with a square and a 25~mm in
 \noindent\textbf{Physical evidence}\quad The November video covers the original clip in contour mode. Infill and per-run recording were added after the demonstration.
 \clearpage
 
+\mainsec{Planar three-axis dynamics and PID study}
+\begin{center}
+\resizebox{.94\linewidth}{!}{\input{figures/planar_model.tex}}
+\captionof{figure}{Three-revolute-joint reduction used in MATLAB. The shoulder, elbow and wrist play the roles of UR5 joints 2, 3 and 4, with local angle conventions. The drawing illustrates the equations; the simulation is implemented separately.}
+\end{center}
+\begin{multicols}{2}
+\sub{What we retain and simplify}
+The six-axis simulation checks the complete robot and workcell. We also built a three-axis model in a vertical plane to examine how the joint controller produces that motion. The first two lengths and masses come from the nominal CB3 UR5 data (Universal Robots, 2018, 2026). The 174~mm tool offset and 0.45~kg gripper follow the ROS configuration. Wrist masses are grouped with the tool. We approximate the three bodies by uniform rods and declare their friction and inertias in Appendix~G.
+
+This reduction keeps gravity, changing inertia and coupling between joints, while leaving out the other axes, wrist offsets, contact, flexibility and transmission dynamics. Its angles and PID gains therefore do not replace the six-axis model or the controller described in the UR5 manual (Universal Robots, 2021).
+\sub{From a ROS layer to joint references}
+We exported the first layer of the fixed infill run from \texttt{route.csv}: one contour and seven infill strokes. Mapping the part coordinates $(u,v)$ to $(x,z)=(0.46+u,0.35+v)$~m rotates that section into the model's working plane. Transfers and timing are rebuilt. Each segment uses a quintic interpolation with zero endpoint velocity and acceleration, limited to 35~mm/s peak process speed. Analytic IK uses one elbow branch and holds the reference tool angle at $-\pi/2$.
+
+\sub{Torque control and measurements}
+From link energies, the coupled equations are
+\begin{equation}
+M(\theta)\ddot\theta+C(\theta,\dot\theta)\dot\theta+g(\theta)+B\dot\theta=\tau.
+\end{equation}
+The construction follows the Lagrangian formulation of Lynch and Park (2017). A sampled PID with gravity compensation computes
+\begin{equation}
+\tau=\operatorname{sat}\!\left(K_p e+K_d\dot e+\eta+\hat g(\theta)\right),
+\end{equation}
+where $e=\theta_d-\theta$ and $\eta$ is the integral contribution with anti-windup. The controller updates every 2~ms; RK4 integrates the plant every 1~ms. All three joint states evolve from the applied torques, including wrist orientation error.
+
+The nominal run followed eight strokes over 55.452~s, including transfers and holds. Across 14,336 process samples, timed TCP error was 0.418~mm RMS and 1.128~mm peak. No actuator saturated. Appendices~G and H give the model, gains, joint histories and verification checks.
+\end{multicols}
+\vfill
+\noindent\textbf{Purpose of the reduction.} We can examine a wrong gravity term or an unsuitable gain directly in three coupled equations. Sharing the slicer's output also lets us examine a path-generation error separately from a tracking error. This helps explain how the ROS implementation uses the generated path; collision checks and the full three-dimensional motion still require the complete model.
+\clearpage
+
 \mainsec{Discussion and conclusion}
 \begin{multicols}{2}
 \sub{Limits of the demonstration}
-The original rail clip was 12.104~mm high. Reducing it to 10~mm gives a separate simulation case within the prescribed work volume. The course brief names a Mickey Mouse evaluation mesh and a separate academic three-axis PID exercise. We used the rail clip in the lab and omitted the three-axis study. A physical infill run would require review of the revised trajectory and renewed lab authorization.
+The original rail clip was 12.104~mm high. Reducing it to 10~mm gives a separate simulation case within the prescribed work volume. The course brief names a Mickey Mouse evaluation mesh; we used the rail clip in the lab. The separate planar PID study was added afterward and is documented as a new simulation experiment. A physical infill run would require review of the revised trajectory and renewed lab authorization.
 
 \sub{Why simulate a path the UR5 can execute?}
 If I can send a MoveJ, MoveL or MoveC command to the UR5 and let its controller handle the movement, why would I go through the trouble of simulating the robot first?
 
 For our project, the answer starts with the path itself. The UR5 could repeat every joint target we sent it and the interior of the clip would still be empty because that was the trajectory we had generated. We also decide how close the path approaches a singularity and how much of a small corner we are willing to round off to keep the tool moving.
 
-I wanted smoother motion between short segments. A joint move can curve between two tool positions, while a linear move follows the line; in either case, we still have to decide what happens at the corner. Both MoveJ and MoveL allow blending [7], although the script we retained uses a zero blend radius. To choose a radius, I would check how much of the clip lip is lost in the turn. I would also want enough samples of the actual motion to observe that turn. The controller can stop an infeasible move, but we still have to decide how to change the path.
+I wanted smoother motion between short segments. A joint move can curve between two tool positions, while a linear move follows the line; in either case, we still have to decide what happens at the corner. Both MoveJ and MoveL allow blending (Universal Robots, 2020), although the script we retained uses a zero blend radius. To choose a radius, I would check how much of the clip lip is lost in the turn. I would also want enough samples of the actual motion to observe that turn. The controller can stop an infeasible move, but we still have to decide how to change the path.
 
 The reason to study the complete system becomes clearer with the Z1 on the B1. When the body tilts, the arm moves from a different pose; when the arm extends, the load on the feet changes. Both changes affect our decisions about when to lift a foot and how much to correct the arm while holding a stance. With an understanding of these kinematics and dynamics, we can adjust a gain or the time allowed for a weight shift and examine the effect at the tool in simulation.
 
 I would be interested in trying a neural network for IK or balance. I would evaluate whether it can keep the tip on the part while the four feet stay planted, using the same requirement as for the controller we wrote.
 \end{multicols}
+
 \vfill
-{\centering\large\scshape\color{ink}References\par}\smallskip
-{\small\raggedright
-\begin{list}{}{\setlength{\leftmargin}{1.55em}\setlength{\labelwidth}{1.35em}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}}
-\item[{[1]}] CE\_FABLAB\_FREE\_WORK\_EXCHANGE, \textit{Clip double inverse rail alu 20x20mm}, Cults3D design 81169.\newline
-\url{https://cults3d.com/es/modelo-3d/herramientas/clip-double-inverse-rail-alu-20x20mm}
-\item[{[2]}] Universal Robots, \textit{DH parameters for calculations of kinematics and dynamics}, UR5.\newline
-\resizebox{.98\linewidth}{!}{\url{https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/}}
-\item[{[3]}] ROS 2 Control, \textit{Joint trajectory controller}, Jazzy documentation.\newline
-\url{https://control.ros.org/jazzy/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html}
-\item[{[4]}] T. Portela, G. B. Margolis, Y. Ji and P. Agrawal, \textit{Learning Force Control for Legged Manipulation}, 2024.\newline
-\url{https://arxiv.org/abs/2405.01402}
-\item[{[5]}] S. Fahmi, C. Mastalli, M. Focchi and C. Semini, \textit{Passive Whole-Body Control for Quadruped Robots: Experimental Validation Over Challenging Terrain}, 2019.\newline
-\url{https://arxiv.org/abs/1811.00884}
-\item[{[6]}] Y. Liu, J. Liu, H. Liang and D. Kanoulas, \textit{A Framework for Deploying Learning-based Quadruped Loco-Manipulation}, 2025.\newline
-\url{https://arxiv.org/abs/2512.18938}
-\item[{[7]}] Universal Robots, \textit{Protective Stop CB3 Service Note}, sections on singularities and blend radius.\newline
-\url{https://www.universal-robots.com/articles/ur/robot-care-maintenance/protective-stop-cb3-service-note/}
-\end{list}}
+\captionof{table}{How the planar study connects to the implemented system}
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}p{1.12in}YY@{}}
+\toprule
+Step & Planar MATLAB study & Implemented ROS / physical route\\
+\midrule
+Path input & Reads one layer exported from the ROS run's \texttt{route.csv}; keeps contour and infill vertices. & The shared STL slicer produces the complete layered job.\\
+References & Analytic three-angle IK and quintic segments in a vertical plane. & MoveIt~2 plans six-joint trajectories for Gazebo; the Ethernet planner computes its own joint route.\\
+Motion & Explicit PID torques drive a coupled three-body differential equation. & \texttt{fixed.py} sends a \texttt{FollowJointTrajectory} action. The physical pendant uses the UR controller.\\
+Evidence & Joint angles, torques and timed TCP error isolate the assumed dynamics and controller. & ROS records the six-axis response and geometric path error. The lab video demonstrates contour completion.\\
+\bottomrule
+\end{tabularx}}\par\medskip
+\noindent The shared geometry lets us follow the same data through both implementations. The coordinate placement, timing, plant and control interfaces differ, so these trials do not establish a quantitative equivalence between MATLAB, Gazebo and the physical arm. The references appear in Appendix~I.
 \clearpage
 
 \appendtitle{A}{Independent UR5 forward kinematics and joint tracking}
-\noindent We checked the last commanded row of five strokes spread through the original clip's combined job. Using the six reference angles, we independently multiplied the standard Denavit--Hartenberg (DH) transforms $R_z(q_i)T_z(d_i)T_x(a_i)R_x(\alpha_i)$ [2]. The nominal link constants in millimetres are
+\noindent We checked the last commanded row of five strokes spread through the original clip's combined job. Using the six reference angles, we independently multiplied the standard Denavit--Hartenberg (DH) transforms $R_z(q_i)T_z(d_i)T_x(a_i)R_x(\alpha_i)$ (Universal Robots, 2018). The nominal link constants in millimetres are
 \begin{align*}
 a&=(0,\,-425,\,-392.25,\,0,\,0,\,0),\\
 d&=(89.159,\,0,\,0,\,109.15,\,94.65,\,82.3),\qquad
@@ -378,7 +405,7 @@ Minimum normalized Jacobian ratio & 0.1431 & 0.1390\\
 \aside{Why the counts differ}
 The route preview places the piece near $(432.2,-450.9)$~mm. The infill route retains the full perimeter to preserve boundaries used to clip rows. Extra targets are therefore due both to the denser outline and to the added interior strokes. The configuration count includes intermediate collision checks.
 \aside{Independent check of the table footprint}
-Replaying the infill joint rows with nominal DH parameters [2] and increments of at most 0.007~rad placed every sampled corner of the $100\times85\times174$~mm gripper box over the table. The nearest horizontal edge margin was 57.82~mm. The maximum FK residual at a requested endpoint was 0.01481~mm. These are model checks. The shaded envelope excludes any protruding pointer.
+Replaying the infill joint rows with nominal DH parameters (Universal Robots, 2018) and increments of at most 0.007~rad placed every sampled corner of the $100\times85\times174$~mm gripper box over the table. The nearest horizontal edge margin was 57.82~mm. The maximum FK residual at a requested endpoint was 0.01481~mm. These are model checks. The shaded envelope excludes any protruding pointer.
 \end{multicols}
 \clearpage
 
@@ -398,7 +425,7 @@ Component & Role and source\\
 Ubuntu 24.04 and VirtualBox & Linux guest and virtual machine host for ROS~2 Jazzy. \newline
 \url{https://ubuntu.com/}\quad\url{https://www.virtualbox.org/}\\
 ROS~2 and colcon & \texttt{rclpy}, actions, TF2, robot state publisher, ROS messages, launch, package discovery and build. \url{https://docs.ros.org/en/jazzy/}\quad\url{https://colcon.readthedocs.io/}\\
-RViz and ros2\_control & Robot and marker displays, controller management and joint trajectory execution [3]. \url{https://github.com/ros2/rviz/tree/jazzy}\\
+RViz and ros2\_control & Robot and marker displays, controller management and joint trajectory execution (ros2\_control, n.d.). \url{https://github.com/ros2/rviz/tree/jazzy}\\
 Gazebo Harmonic & Simulated UR5 with Gazebo Sim 8.15.0 and \texttt{gz\_ros2\_control}. \newline
 \url{https://gazebosim.org/docs/harmonic/}\\
 UR packages & Nominal UR5 description 3.6.1, Gazebo integration 2.6.0, MoveIt configuration 3.10.0. \url{https://github.com/UniversalRobots/Universal_Robots_ROS2_Description}\newline
@@ -407,9 +434,10 @@ UR packages & Nominal UR5 description 3.6.1, Gazebo integration 2.6.0, MoveIt co
 MoveIt~2 and C++ & MoveIt core 2.12.4, planning scene, URDF/SRDF, OMPL, Eigen and JSON for Modern C++. \url{https://moveit.picknik.ai/}\quad\url{https://ompl.kavrakilab.org/}\newline
 \url{https://eigen.tuxfamily.org/}\quad\url{https://json.nlohmann.me/}\\
 MuJoCo 3.3.7 & Free-base rigid-body dynamics, contact and Jacobians. \url{https://mujoco.org/}\\
-Unitree B1 + Z1 & Robot model from [4], revision \texttt{c760e1d74ad165d3c069d4f57ab5d066f6a41eb6}. \url{https://github.com/Improbable-AI/learning-compliance}\\
+Unitree B1 + Z1 & Robot model from Portela et al. (2024), revision \texttt{c760e1d74ad165d3c069d4f57ab5d066f6a41eb6}. \url{https://github.com/Improbable-AI/learning-compliance}\\
 Python and Tk & Python 3.12.3 in Ubuntu, Tkinter/\texttt{ttk}, sockets, NumPy 1.26.4, SciPy 1.11.4 and PyYAML 6.0.1. \url{https://docs.python.org/3/library/tkinter.html}\newline
 \url{https://numpy.org/}\quad\url{https://scipy.org/}\quad\url{https://pyyaml.org/}\\
+MATLAB R2025a & Separate planar dynamics and PID study, base MATLAB only. Appendix~G gives assumptions; Appendix~H gives results. \url{https://www.mathworks.com/products/matlab.html}\\
 Evidence preparation & Matplotlib, ReportLab, Pillow, FFmpeg, LaTeX, Tectonic, pypdf and Poppler for figures, video and documents. \url{https://matplotlib.org/}\quad\url{https://www.reportlab.com/}\newline
 \url{https://pillow.readthedocs.io/}\quad\url{https://ffmpeg.org/}\quad\url{https://pypdf.readthedocs.io/}\newline
 \url{https://tectonic-typesetting.github.io/}\quad\url{https://poppler.freedesktop.org/}\\
@@ -445,15 +473,16 @@ ros2 run airprint submit fixed "/absolute/path/to/clip.stl" \
 \toprule
 Period & Request and output used & Verification and correction\\
 \midrule
-November 2026 & Compare quadrupeds, find a compatible arm model, and simulate walking to a station before tracing. Produced the model adaptation and feedback controller. & Compared the assets with [4], tested stance and ten starts, and checked docking, slip and load. Distinguished the custom crawl from the learning method in [4].\\
+November 2026 & Compare quadrupeds, find a compatible arm model, and simulate walking to a station before tracing. Produced the model adaptation and feedback controller. & Compared the assets with the published model (Portela et al., 2024), tested stance and ten starts, and checked docking, slip and load. Distinguished the custom crawl from the learning method of Portela et al. (2024).\\
 November 2026 & Adapt the STL handoff and plan single-arm motion. Produced slicing, ROS action and Ethernet code. & Compared the square with the archived points. Six planes on the printer-test mesh coincided with faces. Small recorded shifts recovered the closed loops.\\
 December 2026 & Add infill, separate the desktop applications and record per-run measurements. Produced the hatch generator, operator controls and recorders. & Checked interior samples, inspected layers, compared route counts and recomputed statistics from logs. Rehearsal data and physical evidence have separate labels.\\
-December 2026 & Organize the technical report, diagrams and conclusion using the supplied draft and video. & Compared screen text with the reconstruction, reviewed the retained script and UR documentation [7], and corrected the claims about blending and singularities.\\
+December 2026 & Organize the technical report, diagrams and conclusion using the supplied draft and video. & Compared screen text with the reconstruction, reviewed the retained script and UR documentation (Universal Robots, 2020), and corrected the claims about blending and singularities.\\
+4 December 2026 & Build a separate planar UR5 study from a ROS layer and document its relation to the full system. & Checked analytical derivatives, mass-matrix properties, IK/FK, integration refinement and independent CSV metrics. Compared PID with and without gravity compensation and with increased distal mass.\\
 \bottomrule
 \end{tabularx}}\par
 \medskip
 \aside{Course requirements and the available record}
-\noindent The course brief is \textit{Proyecto final de Robótica Aplicada}, Fall 2026. The lab video supports contour execution. The account of the presentation comes from the participants. The record does not include the signed authorization or establish physical infill, use of the originally named evaluation mesh, or the separate three-axis PID exercise. These limits apply regardless of the later simulation results.
+\noindent The course brief is \textit{Proyecto final de Robótica Aplicada}, Fall 2026. The lab video supports contour execution. The account of the presentation comes from the participants. The record does not include the signed authorization or establish physical infill or use of the originally named evaluation mesh. The three-axis PID study was completed in MATLAB after the laboratory demonstration. It does not change the scope of that physical evidence.
 
 \clearpage
 \appendtitle{E}{Operator controls and per-run records}
@@ -504,5 +533,126 @@ Proportional gains by leg joint are $(680,740,780)$ and derivative gains are $(1
 \aside{Reading the balance measurements}
 The support margin is the shortest signed distance of the projected center of mass to a footprint edge. Slip measures displacement from each foot's position immediately before the print phase. Tilt is the larger absolute roll or pitch. These tests apply to level-ground air tracing at the simulated payload and contact friction.
 \end{multicols}
+
+\clearpage
+\appendtitle{G}{Planar parameters, kinematics and dynamics}
+\noindent The model uses local relative angles $\theta=(\theta_1,\theta_2,\theta_3)^\top$ and absolute link angles $\alpha_i=\sum_{j=1}^{i}\theta_j$. Positive angles turn from $+x$ toward $+z$. The shoulder is fixed at $(0,h)$, with $h=0.089159$~m. The three reference angles are continuous on the selected elbow-up branch; they are not UR controller coordinates.
+\medskip
+\captionof{table}{Planar model data and assumptions. Inertias are about each rod's center, normal to the plane.}
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Quantity & Shoulder link & Elbow link & Distal equivalent\\
+\midrule
+Length $L_i$ (m) & 0.425 & 0.39225 & 0.174\\
+Mass $m_i$ (kg) & 8.393 & 2.330 & 3.0759\\
+COM distance $c_i=L_i/2$ (m) & 0.2125 & 0.196125 & 0.087\\
+Assumed $I_i=m_iL_i^2/12$ (kg\,m$^2$) & 0.126332 & 0.0298745 & 0.00776050\\
+Assumed viscous coefficient (N\,m\,s/rad) & 0.30 & 0.20 & 0.05\\
+Simulation torque bound (N\,m) & 150 & 150 & 28\\
+$K_p$ (N\,m/rad) & 450 & 300 & 100\\
+$K_i$ (N\,m/(rad\,s)) & 120 & 80 & 25\\
+$K_d$ (N\,m\,s/rad) & 55 & 35 & 12\\
+\bottomrule
+\end{tabularx}}\par\medskip
+\noindent The first two lengths are magnitudes of the UR5 DH parameters. The distal mass sums the three published wrist masses, $1.219+1.219+0.1879$~kg, and the ROS gripper's 0.45~kg. The official ROS description supplies the effort bounds and a $\pi$~rad/s speed bound (Universal Robots, 2026). These are simulation limits, not a complete physical safety configuration. COM locations and rod inertias are assumptions, replacing the manufacturer's three-dimensional data. Gravity is $9.81$~m/s$^2$.
+\begin{multicols}{2}
+\aside{Forward and inverse kinematics}
+The TCP position and orientation are
+\begin{align*}
+x&=\sum_{i=1}^{3}L_i\cos\alpha_i,\\
+z&=h+\sum_{i=1}^{3}L_i\sin\alpha_i,\qquad \phi=\alpha_3.
+\end{align*}
+For desired $\phi_d=-\pi/2$, subtract the last link to obtain the wrist coordinates
+\[
+(x_w,z_w)=(x-L_3\cos\phi_d,\ z-h-L_3\sin\phi_d).
+\]
+For the diagram's shoulder-to-wrist distance $d$, $d^2=x_w^2+z_w^2$. Then $D=(x_w^2+z_w^2-L_1^2-L_2^2)/(2L_1L_2)$,
+\begin{align*}
+\theta_2&=-\arccos D,\\
+\theta_1&=\operatorname{atan2}(z_w,x_w)\\
+&\quad-\operatorname{atan2}(L_2\sin\theta_2,L_1+L_2\cos\theta_2),\\
+\theta_3&=\phi_d-\theta_1-\theta_2.
+\end{align*}
+We reject $|D|\geq1-10^{-8}$. On this reference, $\min|\sin\theta_2|=0.9272$; the largest intersample joint increment is 0.000425~rad. This check concerns the planar elbow singularity only.
+\aside{Coupled energy model}
+For COM position $r_i$, define $J_i=\partial r_i/\partial\theta$ and let $b_i$ contain ones through joint $i$ and zeros afterward. The kinetic and potential energies are
+\begin{align*}
+T&=\tfrac12\sum_i\bigl(m_i\|J_i\dot\theta\|^2+I_i(b_i^\top\dot\theta)^2\bigr),\\
+U&=\sum_i m_i g z_{c_i}.
+\end{align*}
+Consequently,
+\[
+M=\sum_i(m_iJ_i^\top J_i+I_i b_i b_i^\top),\qquad g=\nabla_\theta U.
+\]
+The code evaluates the analytical derivatives of $M$ and forms
+\[
+C_{ij}=\tfrac12\sum_k\left(\frac{\partial M_{ij}}{\partial\theta_k}+\frac{\partial M_{ik}}{\partial\theta_j}-\frac{\partial M_{jk}}{\partial\theta_i}\right)\dot\theta_k.
+\]
+It solves the three coupled accelerations at every RK4 stage. The constant desired tool angle is imposed in IK; it is not imposed as a constraint on the simulated plant.
+\end{multicols}
+\clearpage
+
+\appendtitle{H}{Planar controller results and verification}
+\fig{planar_joints.pdf}{4.25in}{Nominal PID with gravity compensation. Full histories include initial and final holds and transfers. Process statistics below exclude those intervals. Torque limits are labeled; none was reached in this experiment.}
+\medskip
+\noindent The nominal process joint RMS errors were (0.692, 0.369, 0.269)~mrad; the corresponding peaks were (1.991, 1.308, 0.774)~mrad. Peak applied torques over the entire run were (27.462, 21.408, 1.465)~N\,m. The largest joint speed was 0.224~rad/s. Peak tool-orientation error during process motion was 0.118$^\circ$.
+\medskip
+\captionof{table}{Identical planar references with changed compensation or plant mass. All errors are time referenced.}
+\noindent{\tabfont\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Case & TCP RMS & TCP peak & $\theta_1$ RMS & $\theta_2$ RMS & $\theta_3$ RMS\\
+ & (mm) & (mm) & (mrad) & (mrad) & (mrad)\\
+\midrule
+PID + gravity & 0.418 & 1.128 & 0.692 & 0.369 & 0.269\\
+PID only & 4.478 & 16.200 & 5.531 & 5.239 & 0.339\\
+Distal mass +20\% & 0.742 & 2.989 & 1.005 & 0.835 & 0.321\\
+\bottomrule
+\end{tabularx}}\par\medskip
+\noindent The PID-only run uses the same gains and removes only gravity compensation. The heavier case increases distal mass and inertia by 20\%, while the controller retains the nominal gravity model. Their larger tracking errors show why load assumptions matter even for a small path. These finite runs do not establish global stability or validate physical robot gains.
+\clearpage
+
+\appendtitle{H (continued)}{Tracking, control implementation and reproduction}
+\fig{planar_tracking.pdf}{2.70in}{Left, the ROS layer reoriented into the vertical plane; gray marks show the reference. Right, timed TCP errors with holds and transfers omitted. No physical tracking measurement is implied.}
+\begin{multicols}{2}
+\aside{Controller and initial conditions}
+Let $u=K_pe+K_d(\dot\theta_d-\dot\theta)+\eta+\hat g(\theta)$ be the requested torque and $\tau$ its componentwise saturation. The integral contribution, in N\,m, follows
+\[
+\dot\eta=K_i e+(\tau-u)/T_{aw},\qquad T_{aw}=0.10\ \mathrm{s}.
+\]
+This back-calculation structure follows the anti-windup principle described by The MathWorks, Inc. (n.d.). Torque is held between 2~ms controller updates. None of the reported runs saturated, so the comparison does not test recovery from sustained saturation.
+
+The initial joint offsets from the first reference are $(1,-1,0.5)^\circ$, with zero velocity and integral state. Initial and final holds last 2.5~s. Gains were selected for this assumed plant and retained across the comparison cases; no optimality claim is made. The derivative uses simulated velocity feedback, without added sensor noise.
+\aside{Reference timing}
+For each segment, $s(u)=10u^3-15u^4+6u^5$, with $u=t/T$. Duration is at least 26~ms and at least $1.875\ell/v_{\max}$ for segment length $\ell$. This bounds peak Cartesian speed at 35~mm/s during process and 70~mm/s during transfers. The tool stops at each retained vertex. This choice exposes tracking behavior but is not the smooth blended production trajectory discussed in the conclusion.
+
+The 512 exported points define eight strokes and 0.436736~m of process motion. The complete run lasts 55.452~s; its process samples span 28.672~s. The source layer was at 0.5~mm in the original part. Its reoriented height is a study placement, not the original table height.
+\aside{Reproduce and inspect}
+Run \texttt{run\_planar\_study} from \texttt{studies/planar\_ur5}. The run used MATLAB R2025a Update~1, version 25.1.0.2973910, with base functions only. No Simulink, robotics toolbox or ROS VM is required.
+
+The archived \texttt{results/planar-ur5} directory contains compressed CSV histories, \texttt{summary.json}, \texttt{study.mat} and plots. Histories preserve references, joint feedback, requested and applied torques, integral terms and TCP positions. The Python verifier recomputes errors and FK; Matplotlib renders the curves. The schematic is editable TikZ.
+
+For another ROS layer, \texttt{export\_ros\_layer.py} reads \texttt{route.csv} and records the selected layer and SHA-256 hashes. It uses the existing slicer's output.
+\end{multicols}
+\aside{Numerical checks}
+\noindent The mass matrix was symmetric and positive definite at 21 sampled poses, with minimum eigenvalue 0.02052~kg\,m$^2$. Finite differences agreed with the gravity gradient within $8.81\times10^{-9}$~N\,m and with the TCP Jacobian within $9.81\times10^{-11}$~m/rad. The residual of the skew-symmetry identity for $\dot M-2C$ was below $9.73\times10^{-10}$. Halving the RK4 step from 1 to 0.5~ms, with the same 2~ms controller period, changed any joint angle by less than $1.27\times10^{-12}$~rad. An independent homogeneous-transform FK check agreed with 101 stored poses per run within $4.5\times10^{-15}$~m. These checks address numerical consistency of the assumed model, not agreement with a measured UR5.
+\clearpage
+
+\appendtitle{I}{References}
+\noindent Author--date citations and the entries below follow APA style. Software versions and additional dependency URLs are listed in Appendix~C and the repository notices.\par\medskip
+\begingroup\small\raggedright
+\setlength{\parindent}{0pt}\setlength{\parskip}{9pt}
+\newcommand{\aparef}[1]{\par\hangindent=.35in\hangafter=1 #1\par}
+\aparef{CE\_FABLAB\_FREE\_WORK\_EXCHANGE. (n.d.). \textit{Clip double inverse rail alu 20x20mm} [3D model]. Cults3D. \url{https://cults3d.com/es/modelo-3d/herramientas/clip-double-inverse-rail-alu-20x20mm}}
+\aparef{Fahmi, S., Mastalli, C., Focchi, M., \& Semini, C. (2019). \textit{Passive whole-body control for quadruped robots: Experimental validation over challenging terrain} (Version 2) [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.1811.00884}}
+\aparef{Liu, Y., Liu, J., Liang, H., \& Kanoulas, D. (2025). \textit{A framework for deploying learning-based quadruped loco-manipulation} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2512.18938}}
+\aparef{Lynch, K. M., \& Park, F. C. (2017). \textit{Modern robotics: Mechanics, planning, and control}. Cambridge University Press. \url{https://hades.mech.northwestern.edu/images/2/25/MR-v2.pdf}}
+\aparef{Portela, T., Margolis, G. B., Ji, Y., \& Agrawal, P. (2024). \textit{Learning force control for legged manipulation} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2405.01402}}
+\aparef{ros2\_control. (n.d.). \textit{Joint trajectory controller}. Retrieved December 4, 2026, from \url{https://control.ros.org/jazzy/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html}}
+\aparef{The MathWorks, Inc. (n.d.). \textit{Anti-windup control using PID Controller block}. \url{https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html}}
+\aparef{Universal Robots. (2018, October 4). \textit{DH parameters for calculations of kinematics and dynamics}. Retrieved December 4, 2026, from \url{https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics}}
+\aparef{Universal Robots. (2020, July 24). \textit{Protective stop CB3 service note}. \url{https://www.universal-robots.com/articles/ur/robot-care-maintenance/protective-stop-cb3-service-note/}}
+\aparef{Universal Robots. (2021). \textit{UR5/CB3 user manual} (Software version 3.15). \url{https://www.universal-robots.com/download/manuals-cb-series/user/ur5/315/user-manual-ur5-cb-series-sw315-english-international-en/}}
+\aparef{Universal Robots. (2026). \textit{Universal Robots ROS 2 description} (Version 3.6.1) [Computer software]. GitHub. \url{https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/3.6.1}}
+\endgroup
 
 \end{document}
